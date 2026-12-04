@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 12 176 228"><defs><mask id="w" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="250">
+<path d="M100,232 L163.63,148.48 A80,80 0 1 0 36.37,148.48Z" fill="#fff"></path>
+<circle cx="100" cy="100" r="67" fill="#000"></circle>
+<circle cx="100" cy="100" r="61" fill="#fff"></circle>
+<circle cx="100" cy="100" r="52" fill="#000"></circle>
+
+<line x1="100" y1="100" x2="100.0" y2="49.0" stroke="#fff" stroke-width="4.2"></line><line x1="100" y1="100" x2="144.2" y2="74.5" stroke="#fff" stroke-width="4.2"></line><line x1="100" y1="100" x2="144.2" y2="125.5" stroke="#fff" stroke-width="4.2"></line><line x1="100" y1="100" x2="100.0" y2="151.0" stroke="#fff" stroke-width="4.2"></line><line x1="100" y1="100" x2="55.8" y2="125.5" stroke="#fff" stroke-width="4.2"></line><line x1="100" y1="100" x2="55.8" y2="74.5" stroke="#fff" stroke-width="4.2"></line><circle cx="100" cy="100" r="8.5" fill="#fff"></circle>
+<line x1="100.00" y1="232.00" x2="59.89" y2="149.76" stroke="#000" stroke-width="2.4" stroke-linecap="round"></line><line x1="100.00" y1="232.00" x2="100.00" y2="164.00" stroke="#000" stroke-width="2.4" stroke-linecap="round"></line><line x1="100.00" y1="232.00" x2="140.11" y2="149.76" stroke="#000" stroke-width="2.4" stroke-linecap="round"></line>
+</mask></defs><rect width="200" height="250" fill="#FFFFFF" mask="url(#w)"></rect></svg>

@@ -1,0 +1,1182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Way GCC · prototype</title>
+<link rel="icon" href="assets/37322f355041fa5188179bb77fd489e7.svg">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=IBM+Plex+Sans+Arabic:wght@400;500&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#10201C}a:hover{color:#5C6661}
+.yw-scroll::-webkit-scrollbar{display:none}
+input::placeholder{color:#7A8580}
+@keyframes ywMark{0%{opacity:0;transform:translateY(14px) scale(0.86)}60%{opacity:1}100%{opacity:1;transform:none}}
+.yw-bh-0{background-image:url(assets/a42f78a2c0304b4c4db29943e0b77b11.jpg);background-size:cover;background-position:center}
+.yw-bh-1{background-image:url(assets/2cce67d1cbfff81336336dd2cb4b1d92.jpg);background-size:cover;background-position:center}
+.yw-bh-2{background-image:url(assets/bacd4e6d23fd54aa5a4cc089e4dd8866.jpg);background-size:cover;background-position:center}
+.yw-bh-3{background-image:url(assets/733cd59450f6256934fdf55b5362aad9.jpg);background-size:cover;background-position:center}
+.yw-bh-4{background-image:url(assets/6616022644d85f1bd515c890af9d3a53.jpg);background-size:cover;background-position:center}
+.yw-bh-5{background-image:url(assets/04740f9a1b4de9939574396809bf72e0.jpg);background-size:cover;background-position:center}
+.yw-bh-6{background-image:url(assets/2ec8321a4ea585bbfec80da823d50d98.jpg);background-size:cover;background-position:center}
+.yw-bh-7{background-image:url(assets/9cc513d648af86be270dfa549d71066a.jpg);background-size:cover;background-position:center}
+.yw-bh-8{background-image:url(assets/5f09921791c726d9edc055c9feddf22b.jpg);background-size:cover;background-position:center}
+.yw-bh-9{background-image:url(assets/ec59c82cdcf0b0ce9a42f89b9bade3f4.jpg);background-size:cover;background-position:center}
+.yw-bh-10{background-image:url(assets/3b5820d57423bb337384744ed4d66ced.jpg);background-size:cover;background-position:center}
+.yw-bh-11{background-image:url(assets/8dd41a86018008bda8d4d1e9da66afa7.jpg);background-size:cover;background-position:center}
+@keyframes ywKen{from{transform:scale(1)}to{transform:scale(1.08)}}
+.yw-bh-12{background-image:url(assets/a144a40dfaa83188d8008671a01b5e56.jpg);background-size:cover;background-position:center}
+.yw-bh-13{background-image:url(assets/bd3e9dc1e9940a9287cc5d438a575e9d.jpg);background-size:cover;background-position:center}
+.yw-bh-14{background-image:url(assets/d9fd0220142fd195a6fce372f10271f4.jpg);background-size:cover;background-position:center}
+.yw-bh-15{background-image:url(assets/e5f42251355dc6cba185156b8085eb28.jpg);background-size:cover;background-position:center}
+.yw-bh-16{background-image:url(assets/6f896cb61582675f26ef5e1e91104bc3.jpg);background-size:cover;background-position:center}
+.yw-bh-17{background-image:url(assets/29c5c235e0c22cfa250d5e156c277e77.jpg);background-size:cover;background-position:center}
+.yw-bh-18{background-image:url(assets/8643cb13667a58953c5692862842c55f.jpg);background-size:cover;background-position:center}
+.yw-cc-in1{background-image:url(assets/cab5d2cbaff8da5bddca5ee6c26cbd5d.jpg);background-size:cover;background-position:center 70%}
+.yw-cc-in2{background-image:url(assets/39805e7d70087da66ef71d412b5188e5.jpg);background-size:cover;background-position:center 60%}
+@keyframes ywChev{to{stroke-dashoffset:-40}}
+@keyframes ywPulse{0%{transform:scale(1);opacity:0.6}100%{transform:scale(2.4);opacity:0}}
+.yw-cc-in3{background-image:url(assets/1a363b90d35f41d2a913ebef9eea9e52.jpg);background-size:cover;background-position:center 55%}
+@keyframes ywSlide{0%{opacity:0;transform:scale(1.08)}3%{opacity:1}14%{opacity:1}18%{opacity:0;transform:scale(1)}100%{opacity:0}}
+@keyframes ywPearlTone{0%{fill:#F5B32E}65%{fill:#F5B32E}100%{fill:#10201C}}
+@keyframes ywHalo{0%{opacity:0.9;transform:scale(1)}100%{opacity:0;transform:scale(3.4)}}
+@keyframes ywDraw{to{stroke-dashoffset:0}}
+@keyframes ywFly{0%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(0.6)}40%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes ywGone{to{opacity:0;transform:scale(0.2)}}
+@keyframes ywPearl{0%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes ywGlint{0%{opacity:0}40%{opacity:1}100%{opacity:0.85}}
+@keyframes ywReveal{to{clip-path:inset(0 0 0 0)}}
+@keyframes ywLand{0%{transform:translateY(0)}35%{transform:translateY(-14px)}65%{transform:translateY(0)}82%{transform:translateY(-4px)}100%{transform:translateY(0)}}
+@keyframes ywShadow{0%{opacity:0;transform:scale(0.4)}60%{opacity:0.16;transform:scale(1.15)}100%{opacity:0.1;transform:scale(1)}}
+@keyframes ywBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(0.3)}25%{opacity:1}70%{opacity:1;transform:translate(calc(var(--x) - 50%),calc(var(--y) - 50%)) scale(1)}100%{opacity:0;transform:translate(calc(var(--x) - 50%),calc(var(--y) - 50% - 16px)) scale(0.96)}}
+@keyframes ywRipple{0%{opacity:0.7;transform:scale(0.4)}100%{opacity:0;transform:scale(1.6)}}
+@keyframes ywRise{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:none}}
+@keyframes ywFade{0%{opacity:0}100%{opacity:1}}
+@keyframes ywDot{0%{background:#E6E8E3}100%{background:#F5B32E}}
+@keyframes ywBar{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes ywIn{0%{opacity:0;transform:translateX(18px)}100%{opacity:1;transform:none}}
+@keyframes ywSpin{100%{transform:rotate(360deg)}}
+</style>
+
+<style>
+html,body{height:100%}
+body{background:#ECEEEB;overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#frame{width:390px;height:844px;flex-shrink:0;transform-origin:center center;border-radius:36px;overflow:hidden;box-shadow:0 30px 80px rgba(16,32,28,0.18);background:#FFFFFF}
+@media (max-width:500px){body{background:#FFFFFF}#frame{border-radius:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<div id="stage"><div id="frame"><div id="app"></div></div></div>
+<template id="dc-template">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #10201C; font-family: 'Outfit', sans-serif; position: relative; overflow: hidden">
+
+<sc-if value="{{ isSplash }}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; inset: 0; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden">
+<button onClick="{{ skip }}" style="position: absolute; top: 14px; right: 14px; height: 44px; padding: 0 14px; border: none; background: transparent; font-family: 'Outfit', sans-serif; font-size: 14px; color: #5A6762; z-index: 2">Skip</button>
+<div style="position: relative; width: 150px; height: 188px; margin-top: -30px">
+<span style="position: absolute; left: 50%; top: 92px; width: 0; height: 0"><span style="position: absolute; left: 0; top: 0; white-space: nowrap; padding: 7px 12px; border-radius: 999px; background: #FF5B3A; color: #FFFFFF; font-family: Outfit, sans-serif; font-weight: 700; font-size: 14px; box-shadow: 0 6px 18px rgba(16,32,28,0.14); --x: -118px; --y: -96px; opacity: 0; animation: ywBurst 1.3s cubic-bezier(0.2,0.8,0.2,1) 2.45s both">−20%</span><span style="position: absolute; left: 0; top: 0; white-space: nowrap; padding: 7px 12px; border-radius: 999px; background: #F5B32E; color: #10201C; font-family: Outfit, sans-serif; font-weight: 700; font-size: 14px; box-shadow: 0 6px 18px rgba(16,32,28,0.14); --x: 112px; --y: -118px; opacity: 0; animation: ywBurst 1.3s cubic-bezier(0.2,0.8,0.2,1) 2.51s both">+40 pts</span><span style="position: absolute; left: 0; top: 0; white-space: nowrap; padding: 7px 12px; border-radius: 999px; background: #10201C; color: #FFFFFF; font-family: Outfit, sans-serif; font-weight: 700; font-size: 14px; box-shadow: 0 6px 18px rgba(16,32,28,0.14); --x: 128px; --y: 28px; opacity: 0; animation: ywBurst 1.3s cubic-bezier(0.2,0.8,0.2,1) 2.57s both">2× points</span><span style="position: absolute; left: 0; top: 0; white-space: nowrap; padding: 7px 12px; border-radius: 999px; background: #FFFFFF; color: #10201C; font-family: Outfit, sans-serif; font-weight: 700; font-size: 14px; box-shadow: 0 6px 18px rgba(16,32,28,0.14); --x: -126px; --y: 40px; opacity: 0; animation: ywBurst 1.3s cubic-bezier(0.2,0.8,0.2,1) 2.63s both">Offer here</span><span style="position: absolute; left: 0; top: 0; white-space: nowrap; padding: 7px 12px; border-radius: 999px; background: #FF5B3A; color: #FFFFFF; font-family: Outfit, sans-serif; font-weight: 700; font-size: 14px; box-shadow: 0 6px 18px rgba(16,32,28,0.14); --x: -30px; --y: -150px; opacity: 0; animation: ywBurst 1.3s cubic-bezier(0.2,0.8,0.2,1) 2.69s both">Free gift</span><span style="position: absolute; left: 0; top: 0; white-space: nowrap; padding: 7px 12px; border-radius: 999px; background: #F5B32E; color: #10201C; font-family: Outfit, sans-serif; font-weight: 700; font-size: 14px; box-shadow: 0 6px 18px rgba(16,32,28,0.14); --x: 70px; --y: 122px; opacity: 0; animation: ywBurst 1.3s cubic-bezier(0.2,0.8,0.2,1) 2.75s both">%</span></span>
+<svg width="150" height="188" viewBox="0 0 200 250" role="img" aria-label="The Your Way GCC mark being built" style="overflow: visible">
+<ellipse cx="100" cy="240" rx="34" ry="6" fill="#10201C" opacity="0" style="transform-box: fill-box; transform-origin: center; animation: ywShadow 0.6s ease-out 2.2s both"></ellipse>
+<g style="animation: ywLand 0.7s cubic-bezier(0.3,0,0.3,1) 2.15s both">
+<g style="clip-path: inset(100% 0 0 0); animation: ywReveal 0.55s cubic-bezier(0.6,0,0.2,1) 1.45s forwards">
+<path d="M100,232 L163.63,148.48 A80,80 0 1 0 36.37,148.48Z" fill="#10201C"></path>
+<circle cx="100" cy="100" r="67" fill="#FFFFFF"></circle>
+</g>
+<circle cx="100" cy="100" r="56.5" fill="none" stroke="#10201C" stroke-width="9" pathLength="100" stroke-dasharray="100" transform="rotate(-90 100 100)" style="stroke-dashoffset: 100; animation: ywDraw 0.6s ease-in-out 1.15s forwards"></circle>
+<line x1="100.0" y1="49.0" x2="100" y2="100" stroke="#10201C" stroke-width="4.2" pathLength="100" stroke-dasharray="100" style="stroke-dashoffset: 100; animation: ywDraw 0.45s ease-out 0.75s forwards"></line><line x1="144.2" y1="74.5" x2="100" y2="100" stroke="#10201C" stroke-width="4.2" pathLength="100" stroke-dasharray="100" style="stroke-dashoffset: 100; animation: ywDraw 0.45s ease-out 0.81s forwards"></line><line x1="144.2" y1="125.5" x2="100" y2="100" stroke="#10201C" stroke-width="4.2" pathLength="100" stroke-dasharray="100" style="stroke-dashoffset: 100; animation: ywDraw 0.45s ease-out 0.87s forwards"></line><line x1="100.0" y1="151.0" x2="100" y2="100" stroke="#10201C" stroke-width="4.2" pathLength="100" stroke-dasharray="100" style="stroke-dashoffset: 100; animation: ywDraw 0.45s ease-out 0.93s forwards"></line><line x1="55.8" y1="125.5" x2="100" y2="100" stroke="#10201C" stroke-width="4.2" pathLength="100" stroke-dasharray="100" style="stroke-dashoffset: 100; animation: ywDraw 0.45s ease-out 0.99s forwards"></line><line x1="55.8" y1="74.5" x2="100" y2="100" stroke="#10201C" stroke-width="4.2" pathLength="100" stroke-dasharray="100" style="stroke-dashoffset: 100; animation: ywDraw 0.45s ease-out 1.05s forwards"></line>
+<circle cx="100.0" cy="49.0" r="5.5" fill="#F5B32E" style="--dx: 0px; --dy: -150px; transform-box: fill-box; transform-origin: center; animation: ywFly 0.75s cubic-bezier(0.2,0.8,0.2,1) 0.00s both, ywGone 0.3s ease-in 1.25s forwards"></circle><circle cx="144.2" cy="74.5" r="5.5" fill="#10201C" style="--dx: 140px; --dy: -90px; transform-box: fill-box; transform-origin: center; animation: ywFly 0.75s cubic-bezier(0.2,0.8,0.2,1) 0.07s both, ywGone 0.3s ease-in 1.25s forwards"></circle><circle cx="144.2" cy="125.5" r="5.5" fill="#10201C" style="--dx: 140px; --dy: 90px; transform-box: fill-box; transform-origin: center; animation: ywFly 0.75s cubic-bezier(0.2,0.8,0.2,1) 0.14s both, ywGone 0.3s ease-in 1.25s forwards"></circle><circle cx="100.0" cy="151.0" r="5.5" fill="#10201C" style="--dx: 0px; --dy: 150px; transform-box: fill-box; transform-origin: center; animation: ywFly 0.75s cubic-bezier(0.2,0.8,0.2,1) 0.21s both, ywGone 0.3s ease-in 1.25s forwards"></circle><circle cx="55.8" cy="125.5" r="5.5" fill="#10201C" style="--dx: -140px; --dy: 90px; transform-box: fill-box; transform-origin: center; animation: ywFly 0.75s cubic-bezier(0.2,0.8,0.2,1) 0.28s both, ywGone 0.3s ease-in 1.25s forwards"></circle><circle cx="55.8" cy="74.5" r="5.5" fill="#10201C" style="--dx: -140px; --dy: -90px; transform-box: fill-box; transform-origin: center; animation: ywFly 0.75s cubic-bezier(0.2,0.8,0.2,1) 0.35s both, ywGone 0.3s ease-in 1.25s forwards"></circle>
+<circle cx="100" cy="100" r="8.5" fill="#10201C" style="transform-box: fill-box; transform-origin: center; animation: ywPearl 0.7s cubic-bezier(0.3,1.6,0.5,1) 1.05s both, ywPearlTone 1.6s ease-in-out 1.05s both"></circle>
+<circle cx="100" cy="100" r="8.5" fill="none" stroke="#F5B32E" stroke-width="2" opacity="0" style="transform-box: fill-box; transform-origin: center; animation: ywHalo 1s ease-out 1.25s both"></circle>
+<circle cx="97" cy="97" r="2.4" fill="#FFFFFF" style="opacity: 0; animation: ywGlint 0.9s ease-out 1.5s both"></circle>
+<line x1="100" y1="232" x2="59.89" y2="149.76" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" style="stroke-dashoffset: 100; animation: ywDraw 0.4s ease-out 1.95s forwards"></line><line x1="100" y1="232" x2="100.00" y2="164.00" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" style="stroke-dashoffset: 100; animation: ywDraw 0.4s ease-out 2.03s forwards"></line><line x1="100" y1="232" x2="140.11" y2="149.76" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" style="stroke-dashoffset: 100; animation: ywDraw 0.4s ease-out 2.11s forwards"></line>
+</g>
+</svg>
+</div>
+<p style="margin: 22px 0 0; font-size: 38px; letter-spacing: -0.035em; line-height: 1; animation: ywRise 0.6s ease-out 2.6s both"><span style="font-weight: 700; color: #10201C">yourway</span><span style="font-weight: 400; color: #FF5B3A"> gcc</span></p>
+<p style="margin: 12px 0 0; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 21px; color: #3E4C47; animation: ywFade 0.7s ease-out 2.9s both">One guide for the whole Gulf</p>
+<p style="position: absolute; bottom: 60px; margin: 0; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #5A6762; animation: ywFade 0.6s ease-out 3.1s both">Six countries · one app · one wallet</p>
+<span style="position: absolute; left: 0; bottom: 0; width: 100%; height: 4px; background: linear-gradient(90deg, #FF5B3A, #F5B32E); transform-origin: left; animation: ywBar 4.2s linear both"></span>
+</div>
+</sc-if>
+
+<sc-if value="{{ isQuestion }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column">
+<div style="height: 60px; padding: 0 12px 0 6px; display: flex; align-items: center; gap: 8px">
+<button aria-label="Back" onClick="{{ back }}" style="width: 44px; height: 44px; border: none; background: transparent; color: #10201C; display: flex; align-items: center; justify-content: center; padding: 0; opacity: {{ backOpacity }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<div style="flex: 1; height: 4px; border-radius: 2px; background: #EEF0EE; overflow: hidden"><span style="{{ barStyle }}"></span></div>
+<span style="min-width: 44px; text-align: right; font-family: 'DM Mono', monospace; font-size: 12px; color: #5C6661">{{ stepLabel }}</span>
+<sc-if value="{{ reviewMode }}" hint-placeholder-val="{{ true }}"><button onClick="{{ devSkip }}" aria-label="Skip this step (review only)" style="height: 30px; padding: 0 10px; border-radius: 15px; border: 1px dashed #C9CFCB; background: #FFFFFF; font-family: 'DM Mono', monospace; font-size: 11px; color: #5C6661; cursor: pointer">skip ›</button></sc-if>
+</div>
+
+<sc-if value="{{ hasTheme }}" hint-placeholder-val="{{ false }}">
+<div style="{{ themeStrip }}"><span style="{{ themeDot }}"></span>{{ themeStripText }}</div>
+</sc-if>
+
+<sc-if value="{{ hasHeader }}" hint-placeholder-val="{{ false }}">
+<div style="{{ headerStyle }}">
+<sc-for list="{{ slides }}" as="p" hint-placeholder-count="0"><span class="{{ p.cls }}" style="{{ p.style }}"></span></sc-for>
+<span style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.55))"></span>
+<span style="position: absolute; left: 14px; bottom: 11px; color: #FFFFFF; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px">{{ countryName }}<span style="font-size: 12px; font-weight: 400; opacity: 0.85">{{ headerSub }}</span></span>
+</div>
+</sc-if>
+
+<div class="yw-scroll" style="flex: 1; padding: 18px 22px 0; overflow-y: auto; scrollbar-width: none">
+<div style="{{ qAnim }}">
+<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #FF5B3A">{{ qKicker }}</p>
+<h1 style="margin: 8px 0 0; font-size: 29px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1">{{ qTitle }}</h1>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.45; color: #5C6661">{{ qHint }}</p>
+
+<sc-if value="{{ isPhone }}" hint-placeholder-val="{{ false }}">
+<label style="display: block; margin-top: 24px"><span style="display: block; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5C6661">Mobile number</span>
+<span style="margin-top: 8px; display: flex; gap: 8px"><span style="height: 54px; padding: 0 14px; border-radius: 14px; background: #F3F4F2; display: flex; align-items: center; gap: 8px; font-family: 'DM Mono', monospace; font-size: 15px; flex-shrink: 0">{{ dial }}</span><input type="tel" inputmode="numeric" value="{{ phone }}" onChange="{{ setPhone }}" placeholder="3x xxx xxx" style="flex: 1; min-width: 0; height: 54px; padding: 0 16px; border-radius: 14px; border: 1.5px solid #E7E9E6; background: #FFFFFF; color: #10201C; font-family: 'Outfit', sans-serif; font-size: 17px; outline: none; box-sizing: border-box; border-color: #10201C; font-family: 'DM Mono', monospace; letter-spacing: 0.06em"></span></label>
+<p style="margin: 14px 0 0; font-size: 13px; line-height: 1.45; color: #5C6661">By continuing you agree to the Terms and Privacy Policy.</p>
+</sc-if>
+
+<sc-if value="{{ isOtp }}" hint-placeholder-val="{{ false }}">
+<label style="display: block; margin-top: 24px; position: relative"><span style="position: absolute; left: -9999px">Code</span>
+<span style="display: flex; gap: 10px" aria-hidden="true"><sc-for list="{{ otpBoxes }}" as="b" hint-placeholder-count="4"><span style="{{ b.style }}">{{ b.ch }}</span></sc-for></span>
+<input type="text" inputmode="numeric" autocomplete="one-time-code" value="{{ otp }}" onChange="{{ setOtp }}" style="position: absolute; inset: 0; width: 100%; height: 62px; opacity: 0.01; border: none; font-size: 16px; cursor: text"></label>
+<p style="margin: 14px 0 0; font-size: 13px; color: #5C6661">For this demo, type any 4 digits.</p>
+<button onClick="{{ resend }}" style="margin-top: 10px; padding: 6px 0; border: none; background: transparent; font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 600; color: #FF5B3A; cursor: pointer">Send a new code</button>
+</sc-if>
+
+<sc-if value="{{ isDetails }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 20px; display: flex; flex-direction: column; gap: 16px">
+<label style="display: block"><span style="display: block; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5C6661">Email · required</span><input type="email" value="{{ email }}" onChange="{{ setEmail }}" placeholder="name@email.com" style="margin-top: 8px; width: 100%; height: 54px; padding: 0 16px; border-radius: 14px; border: 1.5px solid #E7E9E6; background: #FFFFFF; color: #10201C; font-family: 'Outfit', sans-serif; font-size: 17px; outline: none; box-sizing: border-box"><span style="display: block; margin-top: 4px; font-size: 12px; color: #C2381A">{{ emailNote }}</span></label>
+<label style="display: block"><span style="display: block; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5C6661">Date of birth · required</span><input type="date" value="{{ dob }}" onChange="{{ setDob }}" style="margin-top: 8px; width: 100%; height: 54px; padding: 0 16px; border-radius: 14px; border: 1.5px solid #E7E9E6; background: #FFFFFF; color: #10201C; font-family: 'Outfit', sans-serif; font-size: 17px; outline: none; box-sizing: border-box"><span style="display: block; margin-top: 4px; font-size: 12px; color: #5C6661">{{ ageNote }}</span></label>
+<div><span style="display: block; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5C6661">Gender · optional</span><div style="margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ genders }}" as="g" hint-placeholder-count="3"><button onClick="{{ g.pick }}" aria-pressed="{{ g.on }}" style="{{ g.style }}">{{ g.label }}</button></sc-for></div></div>
+<label style="display: block"><span style="display: block; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5C6661">Nationality · optional</span><select value="{{ nat }}" onChange="{{ setNat }}" style="margin-top: 8px; width: 100%; height: 54px; padding: 0 16px; border-radius: 14px; border: 1.5px solid #E7E9E6; background: #FFFFFF; color: #10201C; font-family: 'Outfit', sans-serif; font-size: 17px; outline: none; box-sizing: border-box; appearance: auto"><option value="">Choose</option><option value="bh">Bahraini</option><option value="sa">Saudi</option><option value="ae">Emirati</option><option value="qa">Qatari</option><option value="kw">Kuwaiti</option><option value="om">Omani</option><option value="other">Other</option></select></label>
+</div>
+</sc-if>
+
+<sc-if value="{{ isName }}" hint-placeholder-val="{{ false }}">
+<label style="display: block; margin-top: 24px"><span style="display: block; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5C6661">First name</span><input type="text" value="{{ name }}" onChange="{{ setName }}" placeholder="e.g. Mohammed" style="margin-top: 8px; width: 100%; box-sizing: border-box; height: 54px; padding: 0 16px; border-radius: 14px; border: 1.5px solid #10201C; background: #FFFFFF; color: #10201C; font-family: 'Outfit', sans-serif; font-size: 18px; outline: none"></label>
+</sc-if>
+
+<sc-if value="{{ isCards }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ opts }}" as="o" hint-placeholder-count="6">
+<button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" class="{{ o.photoClass }}" style="{{ o.cardStyle }}">
+<span style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.05) 30%, rgba(0,0,0,0.62))"></span>
+<span style="position: absolute; left: 12px; top: 12px"><sc-if value="{{ o.flag_bh }}" hint-placeholder-val="{{ false }}"><svg width="42" height="28" viewBox="0 0 36 24" role="img" aria-label="Flag" style="display: block; border-radius: 4px; box-shadow: 0 0 0 1px rgba(16,32,28,0.12); flex-shrink: 0"><rect width="36" height="24" fill="#FFFFFF"></rect><polygon points="36,0 9,0.00 15,2.40 9,4.80 15,7.20 9,9.60 15,12.00 9,14.40 15,16.80 9,19.20 15,21.60 9,24 36,24" fill="#CE1126"></polygon></svg></sc-if><sc-if value="{{ o.flag_sa }}" hint-placeholder-val="{{ false }}"><svg width="42" height="28" viewBox="0 0 547 365" role="img" aria-label="Flag" style="display: block; border-radius: 4px; box-shadow: 0 0 0 1px rgba(16,32,28,0.12); flex-shrink: 0"><rect width="547" height="365" fill="#005430"></rect><g fill="#FFFFFF"><rect x="342" y="251" width="4" height="1"></rect><rect x="341" y="252" width="6" height="5"></rect><rect x="341" y="257" width="5" height="1"></rect><rect x="171" y="258" width="200" height="1"></rect><rect x="172" y="259" width="201" height="1"></rect><rect x="173" y="260" width="201" height="1"></rect><rect x="174" y="261" width="201" height="1"></rect><rect x="176" y="262" width="200" height="1"></rect><rect x="178" y="263" width="198" height="1"></rect><rect x="338" y="264" width="4" height="1"></rect><rect x="362" y="264" width="14" height="2"></rect><rect x="337" y="265" width="5" height="1"></rect><rect x="336" y="266" width="6" height="1"></rect><rect x="351" y="266" width="4" height="1"></rect><rect x="363" y="266" width="13" height="1"></rect><rect x="336" y="267" width="40" height="1"></rect><rect x="336" y="268" width="6" height="2"></rect><rect x="351" y="268" width="4" height="1"></rect><rect x="366" y="268" width="9" height="1"></rect><rect x="368" y="269" width="6" height="1"></rect><rect x="337" y="270" width="4" height="1"></rect></g></svg></sc-if><sc-if value="{{ o.flag_ae }}" hint-placeholder-val="{{ false }}"><svg width="42" height="28" viewBox="0 0 36 24" role="img" aria-label="Flag" style="display: block; border-radius: 4px; box-shadow: 0 0 0 1px rgba(16,32,28,0.12); flex-shrink: 0"><rect width="36" height="8" fill="#00732F"></rect><rect y="8" width="36" height="8" fill="#FFFFFF"></rect><rect y="16" width="36" height="8" fill="#000000"></rect><rect width="10" height="24" fill="#FF0000"></rect></svg></sc-if><sc-if value="{{ o.flag_qa }}" hint-placeholder-val="{{ false }}"><svg width="42" height="28" viewBox="0 0 36 24" role="img" aria-label="Flag" style="display: block; border-radius: 4px; box-shadow: 0 0 0 1px rgba(16,32,28,0.12); flex-shrink: 0"><rect width="36" height="24" fill="#FFFFFF"></rect><polygon points="36,0 10,0.00 15,1.33 10,2.67 15,4.00 10,5.33 15,6.67 10,8.00 15,9.33 10,10.67 15,12.00 10,13.33 15,14.67 10,16.00 15,17.33 10,18.67 15,20.00 10,21.33 15,22.67 10,24 36,24" fill="#8A1538"></polygon></svg></sc-if><sc-if value="{{ o.flag_kw }}" hint-placeholder-val="{{ false }}"><svg width="42" height="28" viewBox="0 0 36 24" role="img" aria-label="Flag" style="display: block; border-radius: 4px; box-shadow: 0 0 0 1px rgba(16,32,28,0.12); flex-shrink: 0"><rect width="36" height="8" fill="#007A3D"></rect><rect y="8" width="36" height="8" fill="#FFFFFF"></rect><rect y="16" width="36" height="8" fill="#CE1126"></rect><polygon points="0,0 9,8 9,16 0,24" fill="#000000"></polygon></svg></sc-if><sc-if value="{{ o.flag_om }}" hint-placeholder-val="{{ false }}"><svg width="42" height="28" viewBox="0 0 36 24" role="img" aria-label="Flag" style="display: block; border-radius: 4px; box-shadow: 0 0 0 1px rgba(16,32,28,0.12); flex-shrink: 0"><rect width="36" height="24" fill="#DB161B"></rect><rect x="11" width="25" height="8" fill="#FFFFFF"></rect><rect x="11" y="16" width="25" height="8" fill="#008000"></rect><path d="M3.5 3.5 L7.5 7.5 M7.5 3.5 L3.5 7.5" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round"></path></svg></sc-if></span>
+<span style="{{ o.cardTick }}"></span>
+<span style="position: absolute; left: 12px; right: 12px; bottom: 11px; text-align: left; color: #FFFFFF; font-size: 17px; font-weight: 700; letter-spacing: -0.01em">{{ o.label }}<span style="display: block; font-size: 12px; font-weight: 400; opacity: 0.85">{{ o.cardSub }}</span></span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 20px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ opts }}" as="o" hint-placeholder-count="4">
+<button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="{{ o.rowStyle }}"><sc-if value="{{ o.flag_bh }}" hint-placeholder-val="{{ false }}"><svg width="42" height="28" viewBox="0 0 36 24" role="img" aria-label="Flag" style="display: block; border-radius: 4px; box-shadow: 0 0 0 1px rgba(16,32,28,0.12); flex-shrink: 0"><rect width="36" height="24" fill="#FFFFFF"></rect><polygon points="36,0 9,0.00 15,2.40 9,4.80 15,7.20 9,9.60 15,12.00 9,14.40 15,16.80 9,19.20 15,21.60 9,24 36,24" fill="#CE1126"></polygon></svg></sc-if><sc-if value="{{ o.flag_sa }}" hint-placeholder-val="{{ false }}"><svg width="42" height="28" viewBox="0 0 547 365" role="img" aria-label="Flag" style="display: block; border-radius: 4px; box-shadow: 0 0 0 1px rgba(16,32,28,0.12); flex-shrink: 0"><rect width="547" height="365" fill="#005430"></rect><g fill="#FFFFFF"><rect x="342" y="251" width="4" height="1"></rect><rect x="341" y="252" width="6" height="5"></rect><rect x="341" y="257" width="5" height="1"></rect><rect x="171" y="258" width="200" height="1"></rect><rect x="172" y="259" width="201" height="1"></rect><rect x="173" y="260" width="201" height="1"></rect><rect x="174" y="261" width="201" height="1"></rect><rect x="176" y="262" width="200" height="1"></rect><rect x="178" y="263" width="198" height="1"></rect><rect x="338" y="264" width="4" height="1"></rect><rect x="362" y="264" width="14" height="2"></rect><rect x="337" y="265" width="5" height="1"></rect><rect x="336" y="266" width="6" height="1"></rect><rect x="351" y="266" width="4" height="1"></rect><rect x="363" y="266" width="13" height="1"></rect><rect x="336" y="267" width="40" height="1"></rect><rect x="336" y="268" width="6" height="2"></rect><rect x="351" y="268" width="4" height="1"></rect><rect x="366" y="268" width="9" height="1"></rect><rect x="368" y="269" width="6" height="1"></rect><rect x="337" y="270" width="4" height="1"></rect></g></svg></sc-if><sc-if value="{{ o.flag_ae }}" hint-placeholder-val="{{ false }}"><svg width="42" height="28" viewBox="0 0 36 24" role="img" aria-label="Flag" style="display: block; border-radius: 4px; box-shadow: 0 0 0 1px rgba(16,32,28,0.12); flex-shrink: 0"><rect width="36" height="8" fill="#00732F"></rect><rect y="8" width="36" height="8" fill="#FFFFFF"></rect><rect y="16" width="36" height="8" fill="#000000"></rect><rect width="10" height="24" fill="#FF0000"></rect></svg></sc-if><sc-if value="{{ o.flag_qa }}" hint-placeholder-val="{{ false }}"><svg width="42" height="28" viewBox="0 0 36 24" role="img" aria-label="Flag" style="display: block; border-radius: 4px; box-shadow: 0 0 0 1px rgba(16,32,28,0.12); flex-shrink: 0"><rect width="36" height="24" fill="#FFFFFF"></rect><polygon points="36,0 10,0.00 15,1.33 10,2.67 15,4.00 10,5.33 15,6.67 10,8.00 15,9.33 10,10.67 15,12.00 10,13.33 15,14.67 10,16.00 15,17.33 10,18.67 15,20.00 10,21.33 15,22.67 10,24 36,24" fill="#8A1538"></polygon></svg></sc-if><sc-if value="{{ o.flag_kw }}" hint-placeholder-val="{{ false }}"><svg width="42" height="28" viewBox="0 0 36 24" role="img" aria-label="Flag" style="display: block; border-radius: 4px; box-shadow: 0 0 0 1px rgba(16,32,28,0.12); flex-shrink: 0"><rect width="36" height="8" fill="#007A3D"></rect><rect y="8" width="36" height="8" fill="#FFFFFF"></rect><rect y="16" width="36" height="8" fill="#CE1126"></rect><polygon points="0,0 9,8 9,16 0,24" fill="#000000"></polygon></svg></sc-if><sc-if value="{{ o.flag_om }}" hint-placeholder-val="{{ false }}"><svg width="42" height="28" viewBox="0 0 36 24" role="img" aria-label="Flag" style="display: block; border-radius: 4px; box-shadow: 0 0 0 1px rgba(16,32,28,0.12); flex-shrink: 0"><rect width="36" height="24" fill="#DB161B"></rect><rect x="11" width="25" height="8" fill="#FFFFFF"></rect><rect x="11" y="16" width="25" height="8" fill="#008000"></rect><path d="M3.5 3.5 L7.5 7.5 M7.5 3.5 L3.5 7.5" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{ o.noFlag }}" hint-placeholder-val="{{ true }}"><span style="{{ o.lead }}">{{ o.code }}</span></sc-if><span style="flex: 1; min-width: 0; text-align: left"><span style="display: block; font-size: 16px; font-weight: 600">{{ o.label }}</span><span style="display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; color: #5C6661">{{ o.hint }}</span></span><span style="{{ o.tick }}"></span></button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ isGrid }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ opts }}" as="o" hint-placeholder-count="6">
+<button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="{{ o.boxStyle }}"><span style="font-size: 16px; font-weight: 600">{{ o.label }}</span><span style="font-size: 13px; color: #5C6661; margin-top: 2px">{{ o.hint }}</span><span style="{{ o.tick }}"></span></button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ isMove }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ toggleStepFree }}" aria-pressed="{{ stepFree }}" style="margin-top: 14px; width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; border: 1.5px dashed #C9CFCB; background: #FFFFFF; text-align: left; font-family: 'Outfit', sans-serif; color: #10201C; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="4" r="1.6"></circle><path d="M11 7v6h5l2 5M11 10H7M8 13.5A5 5 0 1 0 15 19"></path></svg><span style="flex: 1"><span style="display: block; font-size: 15px; font-weight: 600">I need step-free routes</span><span style="display: block; font-size: 13px; color: #5C6661">Wheelchair, pram or heavy bags</span></span><span style="{{ switchTrack }}"><span style="{{ switchKnob }}"></span></span></button>
+</sc-if>
+</div>
+</div>
+
+<div style="padding: 12px 22px 28px">
+<button onClick="{{ next }}" disabled="{{ cantContinue }}" style="{{ ctaStyle }}">{{ ctaLabel }}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPartEnd }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 30px; animation: ywFade 0.4s ease-out both">
+<sc-if value="{{ hasPhotos }}" hint-placeholder-val="{{ false }}"><div style="position: relative; height: 200px; border-radius: 20px; overflow: hidden; margin-bottom: 26px"><sc-for list="{{ slides }}" as="p" hint-placeholder-count="0"><span class="{{ p.cls }}" style="{{ p.style }}"></span></sc-for></div></sc-if>
+<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #FF5B3A">End of part 4</p>
+<h1 style="margin: 10px 0 0; font-size: 28px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15">Saved for the next steps</h1>
+<div style="margin-top: 18px; display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ partSummary }}" as="p" hint-placeholder-count="3"><span style="height: 32px; padding: 0 12px; border-radius: 16px; background: #F3F4F2; display: inline-flex; align-items: center; font-size: 14px">{{ p.text }}</span></sc-for></div>
+<button onClick="{{ restart }}" style="margin-top: 28px; height: 52px; border-radius: 16px; border: none; background: #10201C; color: #FFFFFF; font-family: Outfit, sans-serif; font-weight: 600; font-size: 16px; cursor: pointer">Play again</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isBuilding }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 34px">
+<div style="{{ spinStyle }}"></div>
+<h1 style="margin: 24px 0 0; font-size: 28px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15">Setting up your way{{ nameComma }}</h1>
+<div style="margin-top: 22px; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
+<sc-for list="{{ buildLines }}" as="b" hint-placeholder-count="4"><p style="{{ b.style }}"><span style="{{ b.dot }}"></span>{{ b.text }}</p></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}">
+<div dir="{{ dir }}" lang="{{ langCode }}" style="position: absolute; inset: 0; animation: ywFade 0.5s ease-out both; font-family: {{ homeFont }}">
+<header style="height: 60px; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #EEF0EE">
+<div dir="ltr" style="display: flex; align-items: center; gap: 9px"><img src="assets/37322f355041fa5188179bb77fd489e7.svg" alt="Your Way GCC" style="width: 21px; height: 27px; display: block"><span style="font-family: 'Outfit', sans-serif; font-size: 20px; letter-spacing: -0.035em; line-height: 1"><span style="font-weight: 700">yourway</span><span style="font-weight: 400; color: #FF5B3A"> gcc</span></span></div>
+<button aria-label="Points wallet" style="height: 34px; padding: 0 12px; border-radius: 17px; border: none; background: #FFF4DC; color: #10201C; display: flex; align-items: center; gap: 7px; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 14px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F5B32E"></span>{{ balanceLine }}<span style="font-weight: 400; color: #7A5A12">· wallet</span></button>
+</header>
+
+<sc-if value="{{ tabExplore }}" hint-placeholder-val="{{ true }}">
+<div class="yw-scroll" style="position: absolute; top: 60px; left: 0; right: 0; bottom: 80px; overflow-y: auto; scrollbar-width: none; padding-bottom: 18px">
+
+<div style="padding: 16px 18px 0">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: {{ accent }}">{{ guideLabel }}</p>
+<span style="font-size: 13px; color: #5C6661">{{ greeting }}</span>
+</div>
+<h1 style="margin: 6px 0 0; font-weight: 800; font-size: 32px; letter-spacing: -0.035em; line-height: 1.05">{{ homeTitle }}</h1>
+</div>
+
+<div style="padding: 12px 18px 0">
+<label style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; border-radius: 12px; background: #F6F7F5; border: 1px solid #E7E9E6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5C6661" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span style="position: absolute; left: -9999px">Search</span><input type="search" placeholder="Search malls, stores and places" style="flex: 1; min-width: 0; border: none; background: transparent; color: #10201C; font-family: inherit; font-size: 15px; outline: none"></label>
+</div>
+
+<sc-if value="{{ hasWelcome }}" hint-placeholder-val="{{ false }}">
+<div style="margin: 10px 18px 0; padding: 10px 14px; border-radius: 12px; background: #FFF1EC; color: #9E2B12; font-size: 13px; line-height: 1.35">{{ welcomeLine }}</div>
+</sc-if>
+
+<div class="yw-scroll" style="margin-top: 12px; padding: 0 18px; scroll-padding: 0 18px; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none">
+<sc-for list="{{ featured }}" as="ft" hint-placeholder-count="3">
+<button onClick="{{ ft.open }}" style="{{ ft.style }}">
+<span class="{{ ft.cls }}" style="position: absolute; inset: 0"></span>
+<sc-if value="{{ ft.hasTag }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 12px; left: 12px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 13px; background: #FF5B3A; color: #FFFFFF; font-size: 12px; font-weight: 700"><span style="width: 6px; height: 6px; border-radius: 50%; background: #FFFFFF; animation: ywGlint 1.2s ease-in-out infinite alternate"></span>{{ ft.tag }}</span></sc-if>
+<span style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,0.65))"></span>
+<span style="position: absolute; left: 16px; right: 16px; bottom: 14px; text-align: left; color: #FFFFFF">
+<span style="display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; opacity: 0.95"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>{{ ft.area }}</span>
+<span style="display: block; margin-top: 4px; font-size: 24px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05">{{ ft.name }}</span>
+<span style="display: inline-flex; margin-top: 6px; font-size: 13px; font-weight: 700">{{ ft.cta }}</span>
+</span>
+</button>
+</sc-for>
+</div>
+
+<div style="margin-top: 20px; padding: 0 18px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px">
+<h2 style="margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em">For you</h2>
+<span style="font-size: 12px; color: #5C6661">{{ forYouMall }}</span>
+</div>
+<div class="yw-scroll" style="margin-top: 10px; padding: 0 18px; display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none">
+<sc-for list="{{ forYou }}" as="y" hint-placeholder-count="3">
+<button onClick="{{ y.open }}" style="flex: 0 0 250px; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; border: 1px solid #EEF0EE; background: {{ y.tint }}; text-align: left; font-family: inherit; color: #10201C; cursor: pointer">
+<sc-if value="{{ y.hasLogo }}" hint-placeholder-val="{{ false }}"><img src="{{ y.logo }}" alt="{{ y.store }} logo" style="width: 48px; height: 48px; border-radius: 12px; object-fit: cover; flex-shrink: 0; background: #FFFFFF; box-shadow: 0 0 0 1px #EEF0EE"></sc-if><sc-if value="{{ y.noLogo }}" hint-placeholder-val="{{ true }}"><span style="{{ y.badgeStyle }}">{{ y.ini }}</span></sc-if>
+<span style="min-width: 0"><span style="display: block; font-size: 12px; color: #5C6661">{{ y.store }}</span><span style="display: block; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: #FF5B3A; line-height: 1.1">{{ y.deal }}</span><span style="display: block; font-size: 13px; font-weight: 600; line-height: 1.2">{{ y.title }}</span><span style="display: flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 11px; color: #5C6661; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>{{ y.mallOf }}</span></span>
+</button>
+</sc-for>
+</div>
+
+<div style="margin-top: 22px; padding: 0 18px">
+<h2 style="margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em">Places to explore</h2>
+<div class="yw-scroll" style="margin-top: 10px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none">
+<sc-for list="{{ placeCats }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+<div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ places }}" as="p" hint-placeholder-count="5">
+<button onClick="{{ p.open }}" style="display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 14px; border: 1px solid #EEF0EE; background: #FFFFFF; text-align: left; font-family: inherit; color: #10201C; cursor: pointer">
+<span class="{{ p.cls }}" style="{{ p.thumb }}">{{ p.ini }}</span>
+<span style="flex: 1; min-width: 0"><span style="display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700"><sc-if value="{{ p.hasMLogo }}" hint-placeholder-val="{{ false }}"><img src="{{ p.mlogo }}" alt="" style="width: 20px; height: 20px; border-radius: 5px; object-fit: cover"></sc-if>{{ p.name }}</span><span style="display: block; margin-top: 2px; font-size: 13px; color: #5C6661">{{ p.sub }}</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA39F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+</button>
+</sc-for>
+</div>
+</div>
+
+<div style="margin-top: 18px; padding: 0 18px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 700">{{ tAcross }}</h2>
+<div class="yw-scroll" style="margin-top: 8px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none">
+<sc-for list="{{ chips }}" as="ch" hint-placeholder-count="6">
+<button onClick="{{ ch.pick }}" aria-pressed="{{ ch.on }}" style="{{ ch.style }}"><span style="{{ ch.dot }}"></span>{{ ch.short }}</button>
+</sc-for>
+</div>
+</div>
+</div>
+
+</sc-if>
+
+<sc-if value="{{ tabMap }}" hint-placeholder-val="{{ false }}">
+<div class="yw-scroll" style="position: absolute; top: 60px; left: 0; right: 0; bottom: 80px; overflow-y: auto; scrollbar-width: none; padding-bottom: 18px">
+<div style="padding: 14px 18px 0"><div style="display: flex; gap: 4px; padding: 4px; border-radius: 13px; background: #F1F3F1"><sc-for list="{{ mapModes }}" as="m" hint-placeholder-count="2"><button onClick="{{ m.pick }}" style="{{ m.style }}">{{ m.label }}</button></sc-for></div></div>
+<sc-if value="{{ mapIndoor }}" hint-placeholder-val="{{ true }}">
+<div style="padding: 14px 18px 0; display: flex; align-items: center; gap: 12px"><img src="{{ ccLogo }}" alt="City Centre logo" style="width: 46px; height: 46px; border-radius: 12px; object-fit: cover; box-shadow: 0 0 0 1px #EEF0EE"><div><p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: {{ accent }}">Indoor map</p><h1 style="margin: 2px 0 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em">City Centre Bahrain</h1></div></div>
+<div style="padding: 12px 18px 0"><label style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border-radius: 12px; background: #F6F7F5; border: 1px solid #E7E9E6"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5C6661" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span style="position: absolute; left: -9999px">Find a store</span><input type="search" value="{{ mapQ }}" onChange="{{ setMapQ }}" placeholder="Find a store on this floor" style="flex: 1; min-width: 0; border: none; background: transparent; color: #10201C; font-family: 'Outfit', sans-serif; font-size: 15px; outline: none"></label></div>
+<div style="padding: 10px 18px 0; display: flex; gap: 6px"><sc-for list="{{ mapFloors }}" as="fl" hint-placeholder-count="3"><button onClick="{{ fl.pick }}" style="{{ fl.style }}">{{ fl.label }}</button></sc-for></div>
+<p style="margin: 8px 18px 0; font-size: 12px; color: #5C6661">{{ mapCount }}</p>
+<div style="margin: 8px 18px 0">
+<div style="display: flex; justify-content: space-between; font-family: 'DM Mono', monospace; font-size: 10px; color: #5C6661; padding: 0 4px 6px"><span>⬆ Entrance 1 · Parking A</span><span>Entrance 2 · Taxi ⬆</span></div>
+<div style="{{ planStyle }}">
+<div style="{{ corridorStyle }}"></div>
+<div style="position: absolute; left: 116px; top: 8px; width: 122px; text-align: center; font-family: 'DM Mono', monospace; font-size: 9px; color: #8A938F">MAIN GALLERIA</div>
+<div style="{{ fountainStyle }}">FOUNTAIN</div>
+<div style="{{ escLStyle }}" aria-hidden="true"></div><div style="{{ escRStyle }}" aria-hidden="true"></div><div style="{{ liftStyle }}">LIFTS</div>
+<sc-if value="{{ hasKiosk }}" hint-placeholder-val="{{ false }}"><button onClick="{{ kioskSel }}" style="{{ kioskStyle }}">EL&amp;N<span style="position: absolute; right: -6px; top: -8px; height: 16px; padding: 0 5px; border-radius: 8px; background: #FF5B3A; color: #FFFFFF; font-size: 8.5px; display: flex; align-items: center">20% off</span></button></sc-if>
+<sc-if value="{{ hereShow }}" hint-placeholder-val="{{ false }}"><span style="{{ hereStyle }}" aria-label="You are here"></span><span style="position: absolute; left: 140px; top: 94px; width: 74px; text-align: center; font-size: 10px; font-weight: 700; color: #2F6BFF">You are here</span></sc-if>
+<sc-for list="{{ mapUnits }}" as="b" hint-placeholder-count="12"><button onClick="{{ b.pick }}" style="{{ b.style }}">{{ b.name }}<sc-if value="{{ b.offer }}" hint-placeholder-val="{{ false }}"><span style="{{ b.badgeStyle }}">{{ b.badge }}</span></sc-if></button></sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; font-family: 'DM Mono', monospace; font-size: 10px; color: #5C6661; padding: 6px 4px 0"><span>⬇ Entrance 3</span><span>Food court ➝</span></div>
+</div>
+<div style="padding: 10px 18px 0; display: flex; flex-wrap: wrap; gap: 6px 12px"><sc-for list="{{ mapLegend }}" as="l" hint-placeholder-count="8"><span style="{{ l.style }}"><span style="{{ l.dot }}"></span>{{ l.label }}</span></sc-for><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: #C2381A"><span style="width: 10px; height: 10px; border-radius: 3px; background: #FFF1EC; border: 1.5px solid #FF5B3A"></span>Has an offer</span></div>
+</sc-if>
+<sc-if value="{{ mapAround }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 16px 18px 0"><p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5C6661; color: {{ accent }}">Map</p><h1 style="margin: 6px 0 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em">Around {{ city }}</h1></div>
+<div style="margin: 14px 18px 0; height: 330px; border-radius: 22px; background: #EAF3F1; position: relative; overflow: hidden">
+<svg width="354" height="330" viewBox="0 0 354 330" aria-hidden="true" style="position: absolute; inset: 0"><path d="M0 250 Q80 210 140 240 T354 200 V330 H0 Z" fill="#CFE6EC"></path><path d="M-10 120 H364 M120 -10 V340 M260 -10 V340 M-10 40 L364 300" stroke="#FFFFFF" stroke-width="9" fill="none"></path><path d="M-10 120 H364 M120 -10 V340 M260 -10 V340" stroke="#E3ECE9" stroke-width="1" fill="none"></path></svg>
+<sc-for list="{{ mapPins }}" as="m" hint-placeholder-count="5"><button onClick="{{ m.open }}" style="{{ m.style }}"><span style="{{ m.dot }}"></span><span style="background: #FFFFFF; padding: 3px 7px; border-radius: 8px; font-size: 11px; font-weight: 700; box-shadow: 0 2px 6px rgba(16,32,28,0.15); white-space: nowrap">{{ m.name }}</span></button></sc-for>
+<span style="position: absolute; left: 160px; top: 175px; width: 16px; height: 16px; border-radius: 50%; background: #2F6BFF; border: 3px solid #FFFFFF; box-shadow: 0 0 0 8px rgba(47,107,255,0.18)" aria-label="You are here"></span>
+</div>
+<div style="margin-top: 14px; padding: 0 18px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ places }}" as="p" hint-placeholder-count="4"><button onClick="{{ p.open }}" style="display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 14px; border: 1px solid #EEF0EE; background: #FFFFFF; text-align: left; font-family: inherit; color: #10201C; cursor: pointer"><span class="{{ p.cls }}" style="{{ p.thumb }}">{{ p.ini }}</span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 700">{{ p.name }}</span><span style="display: block; font-size: 13px; color: #5C6661">{{ p.sub }}</span></span></button></sc-for>
+</div>
+
+</sc-if>
+</div>
+<sc-if value="{{ hasMapSel }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 12px; right: 12px; bottom: 92px; z-index: 4; padding: 14px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 12px 30px rgba(16,32,28,0.25); display: flex; flex-direction: column; gap: 10px; animation: ywRise 0.3s ease-out both">
+<div style="display: flex; align-items: center; gap: 12px"><sc-if value="{{ mapSelHasLogo }}" hint-placeholder-val="{{ false }}"><img src="{{ mapSelLogo }}" alt="" style="width: 44px; height: 44px; border-radius: 11px; object-fit: cover; box-shadow: 0 0 0 1px #EEF0EE"></sc-if><div style="flex: 1; min-width: 0"><p style="margin: 0; font-size: 17px; font-weight: 800">{{ mapSelName }}</p><p style="margin: 1px 0 0; font-size: 12px; color: #5C6661">{{ mapSelFloor }}</p></div><button onClick="{{ closeMapSel }}" aria-label="Close" style="width: 36px; height: 36px; border-radius: 18px; border: 1px solid #E7E9E6; background: #FFFFFF; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10201C" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<sc-if value="{{ mapSelHasOffer }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 8px 12px; border-radius: 10px; background: #FFF1EC; color: #C2381A; font-size: 14px; font-weight: 700">{{ mapSelDeal }}</p></sc-if>
+<button onClick="{{ mapWalk }}" style="height: 48px; border-radius: 14px; border: none; background: {{ accent }}; color: #FFFFFF; font-family: Outfit, sans-serif; font-weight: 700; font-size: 15px; cursor: pointer">Walk me there →</button>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ tabOffers }}" hint-placeholder-val="{{ false }}">
+<div class="yw-scroll" style="position: absolute; top: 60px; left: 0; right: 0; bottom: 80px; overflow-y: auto; scrollbar-width: none; padding-bottom: 18px">
+<div style="padding: 16px 18px 0"><p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5C6661; color: {{ accent }}">Offers</p><h1 style="margin: 6px 0 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em">Offers near you</h1><p style="margin: 4px 0 0; font-size: 14px; color: #5C6661">{{ mall }} · {{ storeCount }}</p></div>
+<div style="padding: 12px 18px 0; display: flex; gap: 6px"><sc-for list="{{ mallCats }}" as="c" hint-placeholder-count="5"><button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}">{{ c.label }}</button></sc-for></div>
+<div style="padding: 12px 18px 0; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ storeOffers }}" as="o" hint-placeholder-count="5">
+<button onClick="{{ o.open }}" style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; border: 1px solid #EEF0EE; background: #FFFFFF; box-shadow: 0 2px 10px rgba(16,32,28,0.05); text-align: left; font-family: Outfit, sans-serif; color: #10201C; cursor: pointer">
+<sc-if value="{{ o.hasLogo }}" hint-placeholder-val="{{ false }}"><img src="{{ o.logo }}" alt="{{ o.store }} logo" style="width: 52px; height: 52px; border-radius: 14px; object-fit: cover; flex-shrink: 0; box-shadow: 0 0 0 1px #EEF0EE"></sc-if><sc-if value="{{ o.noLogo }}" hint-placeholder-val="{{ true }}"><span style="{{ o.badgeStyle }}">{{ o.ini }}</span></sc-if>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 12px; color: #5C6661">{{ o.store }} · Sponsored</span><span style="display: block; font-size: 21px; font-weight: 800; color: #FF5B3A">{{ o.deal }}</span><span style="display: block; font-size: 13px">{{ o.what }}</span><span style="display: block; margin-top: 4px; font-family: 'DM Mono', monospace; font-size: 11px; color: #5C6661">{{ o.where }}</span></span>
+<sc-if value="{{ o.match }}" hint-placeholder-val="{{ false }}"><span style="align-self: flex-start; font-size: 11px; font-weight: 600; color: #FFFFFF; background: #10201C; border-radius: 6px; padding: 3px 7px">For you</span></sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ tabWallet }}" hint-placeholder-val="{{ false }}">
+<div class="yw-scroll" style="position: absolute; top: 60px; left: 0; right: 0; bottom: 80px; overflow-y: auto; scrollbar-width: none; padding-bottom: 18px">
+<div style="padding: 16px 18px 0"><p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5C6661; color: {{ accent }}">Wallet</p><h1 style="margin: 6px 0 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em">Your GCC wallet</h1></div>
+<div style="margin: 14px 18px 0; padding: 22px; border-radius: 24px; background: #10201C; color: #FFFFFF; position: relative; overflow: hidden; box-shadow: 0 14px 30px rgba(16,32,28,0.25)">
+<span style="position: absolute; right: -40px; top: -40px; width: 180px; height: 180px; border-radius: 50%; background: {{ accent }}; opacity: 0.55"></span>
+<img src="assets/773f9a413cd2864d328f252ddaa21452.svg" alt="" style="position: absolute; right: 22px; top: 22px; width: 30px; height: 39px">
+<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5C6661; color: rgba(255,255,255,0.75); position: relative">Points balance</p>
+<p style="margin: 8px 0 0; font-size: 40px; font-weight: 800; letter-spacing: -0.03em; position: relative">{{ balanceLine }}</p>
+<p style="margin: 4px 0 0; font-size: 13px; opacity: 0.85; position: relative">Earn and use in all six GCC countries</p>
+<div style="margin-top: 16px; display: flex; gap: 6px; position: relative"><sc-for list="{{ walletFlags }}" as="w" hint-placeholder-count="6"><span style="{{ w.style }}">{{ w.code }}</span></sc-for></div>
+</div>
+<div style="margin: 12px 18px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<div style="padding: 14px; border-radius: 16px; background: #FFF4DC"><p style="margin: 0; font-size: 12px; color: #7A5A12">Earn</p><p style="margin: 2px 0 0; font-size: 15px; font-weight: 700">{{ earnRule }}</p></div>
+<div style="padding: 14px; border-radius: 16px; background: #F3F4F2"><p style="margin: 0; font-size: 12px; color: #5C6661">Linked card</p><p style="margin: 2px 0 0; font-size: 15px; font-weight: 700">CrediMax •• 2026</p></div>
+</div>
+<div style="margin: 18px 18px 0"><h2 style="margin: 0; font-size: 18px; font-weight: 800">Recent</h2>
+<sc-if value="{{ noHistory }}" hint-placeholder-val="{{ true }}"><p style="margin: 10px 0 0; font-size: 14px; color: #5C6661">No payments yet. Pay at a store with an offer to earn points.</p></sc-if>
+<sc-for list="{{ history }}" as="t" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #F0F2F0"><span style="flex: 1"><span style="display: block; font-size: 15px; font-weight: 700">{{ t.store }}</span><span style="display: block; font-size: 12px; color: #5C6661">{{ t.sub }}</span></span><span style="font-weight: 700; color: #7A5A12">{{ t.pts }}</span></div></sc-for>
+</div>
+<p style="margin: 14px 18px 0; font-size: 12px; color: #8A938F">Demo wallet. No real money moves.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ tabProfile }}" hint-placeholder-val="{{ false }}">
+<div class="yw-scroll" style="position: absolute; top: 60px; left: 0; right: 0; bottom: 80px; overflow-y: auto; scrollbar-width: none; padding-bottom: 18px">
+<div style="padding: 22px 18px 0; display: flex; align-items: center; gap: 14px"><span style="width: 60px; height: 60px; border-radius: 50%; background: {{ accent }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800">{{ initials }}</span><div><h1 style="margin: 0; font-size: 24px; font-weight: 800">{{ profName }}</h1><p style="margin: 2px 0 0; font-size: 13px; color: #5C6661">{{ profContact }}</p></div></div>
+<div style="margin: 18px 18px 0; border-radius: 18px; border: 1px solid #EEF0EE; overflow: hidden">
+<sc-for list="{{ profRows }}" as="r" hint-placeholder-count="6"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #F0F2F0; font-size: 15px"><span style="color: #5C6661">{{ r.k }}</span><span style="font-weight: 600; text-align: right">{{ r.v }}</span></div></sc-for>
+</div>
+<button onClick="{{ toggleStepFree }}" style="margin: 12px 18px 0; width: calc(100% - 36px); display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: 16px; border: 1px solid #EEF0EE; background: #FFFFFF; font-family: inherit; font-size: 15px; color: #10201C; cursor: pointer"><span>Step-free routes</span><span style="{{ switchTrack }}"><span style="{{ switchKnob }}"></span></span></button>
+<button onClick="{{ restart }}" style="margin: 12px 18px 0; width: calc(100% - 36px); height: 50px; border-radius: 16px; border: 1px solid #FFC9BB; background: #FFF1EC; font-family: inherit; font-size: 15px; font-weight: 700; color: #C2381A; cursor: pointer">Restart demo</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isMall }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 5; background: #FFFFFF; display: flex; flex-direction: column; animation: ywIn 0.3s ease-out both">
+<div style="{{ mallHead }}">
+<span class="{{ mallPhoto }}" style="position: absolute; inset: 0"></span>
+<span style="{{ heroWash }}"></span>
+<button onClick="{{ closeMall }}" aria-label="Back" style="position: absolute; top: 14px; left: 12px; width: 40px; height: 40px; border-radius: 20px; border: none; background: rgba(255,255,255,0.92); color: #10201C; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; z-index: 2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<div style="position: absolute; left: 18px; bottom: 14px; z-index: 1">
+<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.9">Store offers</p>
+<p style="margin: 4px 0 0; font-size: 23px; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px"><sc-if value="{{ hasMallLogo }}" hint-placeholder-val="{{ false }}"><img src="{{ mallLogo }}" alt="" style="width: 34px; height: 34px; border-radius: 9px; object-fit: cover; background: #FFFFFF"></sc-if>{{ mall }}</p>
+</div>
+</div>
+<div style="padding: 14px 18px 0">
+<div style="display: flex; gap: 4px; padding: 4px; border-radius: 13px; background: #F1F3F1">
+<sc-for list="{{ mallTabs2 }}" as="t" hint-placeholder-count="2"><button onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
+</div>
+</div>
+<sc-if value="{{ isOffersTab }}" hint-placeholder-val="{{ true }}">
+<div style="padding: 12px 18px 0">
+<div style="display: flex; gap: 6px">
+<sc-for list="{{ mallCats }}" as="c" hint-placeholder-count="8"><button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+<p style="margin: 12px 0 0; font-size: 13px; color: #5C6661">{{ storeCount }}</p>
+</div>
+</sc-if>
+<sc-if value="{{ isStoresTab }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 12px 18px 0">
+<label style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border-radius: 12px; background: #F6F7F5; border: 1px solid #E7E9E6"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5C6661" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span style="position: absolute; left: -9999px">Search stores</span><input type="search" value="{{ q }}" onChange="{{ setQ }}" placeholder="Search a store" style="flex: 1; min-width: 0; border: none; background: transparent; color: #10201C; font-family: 'Outfit', sans-serif; font-size: 15px; outline: none"></label>
+<div style="margin-top: 10px; display: flex; gap: 6px"><sc-for list="{{ floors }}" as="fl" hint-placeholder-count="4"><button onClick="{{ fl.pick }}" aria-pressed="{{ fl.on }}" style="{{ fl.style }}">{{ fl.label }}</button></sc-for></div>
+</div>
+<div class="yw-scroll" style="flex: 1; overflow-y: auto; scrollbar-width: none; padding: 6px 18px 24px">
+<sc-if value="{{ dirEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin: 20px 0 0; text-align: center; font-size: 14px; color: #5C6661">No store with that name.</p></sc-if>
+<sc-for list="{{ dirGroups }}" as="g" hint-placeholder-count="3">
+<div style="position: sticky; top: 0; background: #FFFFFF; padding: 12px 0 6px; display: flex; justify-content: space-between; align-items: baseline; z-index: 1"><span style="font-size: 15px; font-weight: 700">{{ g.label }}</span><span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #5C6661">{{ g.count }}</span></div>
+<sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="6">
+<button onClick="{{ r.walk }}" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 9px 0; border: none; border-bottom: 1px solid #F0F2F0; background: transparent; text-align: left; font-family: inherit; color: #10201C; cursor: pointer">
+<sc-if value="{{ r.hasLogo }}" hint-placeholder-val="{{ false }}"><img src="{{ r.logo }}" alt="" style="width: 38px; height: 38px; border-radius: 10px; object-fit: cover; flex-shrink: 0; box-shadow: 0 0 0 1px #EEF0EE"></sc-if><sc-if value="{{ r.noLogo }}" hint-placeholder-val="{{ true }}"><span style="width: 38px; height: 38px; border-radius: 10px; background: #F3F4F2; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; color: #3E4C47; flex-shrink: 0">{{ r.ini }}</span></sc-if>
+<span style="flex: 1; min-width: 0; font-size: 15px">{{ r.name }}</span>
+<sc-if value="{{ r.offer }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 600; color: #FFFFFF; background: #FF5B3A; border-radius: 6px; padding: 3px 7px">Offer</span></sc-if>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA39F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+</button>
+</sc-for>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ isOffersTab }}" hint-placeholder-val="{{ true }}">
+<div class="yw-scroll" style="flex: 1; overflow-y: auto; scrollbar-width: none; padding: 10px 18px 24px; display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{ noStoreOffers }}" hint-placeholder-val="{{ false }}"><p style="margin: 20px 0 0; text-align: center; font-size: 14px; color: #5C6661">{{ emptyLine }}</p></sc-if>
+<sc-for list="{{ storeOffers }}" as="o" hint-placeholder-count="5">
+<button onClick="{{ o.open }}" style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; border: 1px solid #EEF0EE; background: #FFFFFF; box-shadow: 0 2px 10px rgba(16,32,28,0.05); text-align: left; font-family: Outfit, sans-serif; color: #10201C; cursor: pointer; flex-shrink: 0">
+<sc-if value="{{ o.hasLogo }}" hint-placeholder-val="{{ false }}"><img src="{{ o.logo }}" alt="{{ o.store }} logo" style="width: 52px; height: 52px; border-radius: 14px; object-fit: cover; flex-shrink: 0; box-shadow: 0 0 0 1px #EEF0EE"></sc-if><sc-if value="{{ o.noLogo }}" hint-placeholder-val="{{ true }}"><span style="{{ o.badgeStyle }}">{{ o.ini }}</span></sc-if>
+<span style="flex: 1; min-width: 0">
+<span style="display: block; font-size: 12px; color: #5C6661">{{ o.store }} · Sponsored</span>
+<span style="display: block; margin-top: 1px; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; color: #FF5B3A">{{ o.deal }}</span>
+<span style="display: block; font-size: 13px; color: #10201C">{{ o.what }}</span>
+<span style="display: block; margin-top: 4px; font-family: 'DM Mono', monospace; font-size: 11px; color: #5C6661">{{ o.where }}</span>
+</span>
+<sc-if value="{{ o.match }}" hint-placeholder-val="{{ false }}"><span style="align-self: flex-start; font-size: 11px; font-weight: 600; color: #FFFFFF; background: #10201C; border-radius: 6px; padding: 3px 7px; white-space: nowrap">For you</span></sc-if>
+</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isStore }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 6; background: #FFFFFF; display: flex; flex-direction: column; animation: ywIn 0.3s ease-out both">
+<div style="padding: 14px 18px 0"><button onClick="{{ toMall }}" aria-label="Back" style="width: 40px; height: 40px; border-radius: 20px; border: 1px solid #E7E9E6; background: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10201C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button></div>
+<div style="padding: 18px 22px 0; display: flex; align-items: center; gap: 16px">
+<sc-if value="{{ selHasLogo }}" hint-placeholder-val="{{ false }}"><img src="{{ selLogo }}" alt="{{ selName }} logo" style="width: 72px; height: 72px; border-radius: 18px; object-fit: cover; box-shadow: 0 0 0 1px #EEF0EE"></sc-if><sc-if value="{{ selNoLogo }}" hint-placeholder-val="{{ true }}"><span style="{{ selBadge }}">{{ selIni }}</span></sc-if>
+<div><p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5C6661">{{ selCat }}</p><h1 style="margin: 4px 0 0; font-size: 28px; font-weight: 800; letter-spacing: -0.03em">{{ selName }}</h1><p style="margin: 2px 0 0; font-size: 14px; color: #5C6661">{{ mall }} · {{ selWhere }}</p></div>
+</div>
+<div style="margin: 22px 22px 0; padding: 20px; border-radius: 20px; background: #FFF1EC; border: 1px solid #FFD5C8">
+<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #C2381A">Sponsored offer</p>
+<p style="margin: 6px 0 0; font-size: 40px; font-weight: 800; letter-spacing: -0.03em; color: #FF5B3A; line-height: 1">{{ selDeal }}</p>
+<p style="margin: 6px 0 0; font-size: 16px">{{ selWhat }}</p>
+<p style="margin: 12px 0 0; font-size: 13px; color: #5C6661">Shows up again when you reach the store. Pay with your GCC wallet to earn points.</p>
+</div>
+<div style="margin-top: auto; padding: 16px 22px 28px"><button onClick="{{ startWalk }}" style="width: 100%; height: 56px; border-radius: 16px; border: none; background: {{ accentFill }}; color: #FFFFFF; font-family: Outfit, sans-serif; font-weight: 700; font-size: 17px; cursor: pointer; box-shadow: 0 8px 20px rgba(16,32,28,0.16)">Walk me there →</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isWalk }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 6; background: #10201C; display: flex; flex-direction: column; animation: ywFade 0.3s ease-out both">
+<sc-if value="{{ walkLive }}" hint-placeholder-val="{{ true }}">
+<div class="{{ livePhoto }}" style="position: absolute; left: 0; right: 0; top: 0; height: 600px; transition: background-position 0.6s"></div>
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 600px; background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 70%, rgba(0,0,0,0.35) 100%)"></div>
+<svg width="390" height="600" viewBox="0 0 390 600" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+<path d="{{ livePath }}" fill="none" stroke="{{ accentFill }}" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"></path>
+<path d="{{ livePath }}" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 26" style="animation: ywChev 0.9s linear infinite"></path>
+</svg>
+<div style="position: absolute; left: 50%; top: 540px; width: 0; height: 0"><span style="position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; background: {{ accentFill }}; animation: ywPulse 1.6s ease-out infinite"></span><span style="position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; border-radius: 50%; background: {{ accentFill }}; border: 4px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 2px 8px rgba(0,0,0,0.4)"></span></div>
+<sc-for list="{{ liveTags }}" as="t" hint-placeholder-count="3"><div style="{{ t.style }}"><span style="{{ t.dot }}"></span><span><span style="display: block; font-size: 13px; font-weight: 700">{{ t.name }}</span><span style="display: block; font-size: 11px; opacity: 0.75">{{ t.sub }}</span></span></div></sc-for>
+<div style="position: relative; z-index: 2; padding: 14px 14px 0">
+<div style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 8px 0 6px; border-radius: 22px; background: rgba(16,32,28,0.72); backdrop-filter: blur(6px); color: #FFFFFF">
+<button onClick="{{ toStore }}" aria-label="Back" style="width: 34px; height: 34px; border-radius: 17px; border: none; background: rgba(255,255,255,0.15); color: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #FF5B3A; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #FFFFFF; animation: ywGlint 1s ease-in-out infinite alternate"></span>LIVE</span>
+<span style="font-size: 13px; font-weight: 600">City Centre · {{ liveFloor }}</span>
+<span style="margin-left: auto; display: flex; gap: 4px"><sc-for list="{{ liveFloors }}" as="f" hint-placeholder-count="3"><span style="{{ f.style }}">{{ f.label }}</span></sc-for></span>
+</div>
+<div style="margin-top: 10px; display: flex; gap: 12px; align-items: center; padding: 14px; border-radius: 18px; background: #FFFFFF; box-shadow: 0 10px 26px rgba(0,0,0,0.25); animation: ywRise 0.35s ease-out both">
+<span style="width: 46px; height: 46px; border-radius: 14px; background: #10201C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ liveArrow }}"></path></svg></span>
+<div style="min-width: 0"><p style="margin: 0; font-size: 16px; font-weight: 800; line-height: 1.2">{{ walkNow }}</p><p style="margin: 3px 0 0; font-size: 13px; color: #5C6661">{{ liveSub }}</p></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ walkMap }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 600px; background: #F6F7F5">
+<div style="padding: 14px 18px 0; display: flex; align-items: center; gap: 10px"><button onClick="{{ toStore }}" aria-label="Back" style="width: 40px; height: 40px; border-radius: 20px; border: 1px solid #E7E9E6; background: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10201C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button><p style="margin: 0; font-size: 16px; font-weight: 700; color: #10201C">Map view · {{ liveFloor }}</p></div>
+<svg width="354" height="400" viewBox="0 0 354 270" aria-label="Indoor map with your route" role="img" style="margin: 20px 18px 0; display: block">
+<rect x="20" y="20" width="110" height="70" rx="8" fill="#E7E9E6"></rect><rect x="224" y="20" width="110" height="70" rx="8" fill="#FFE1D8" stroke="#FF5B3A" stroke-width="2"></rect><rect x="20" y="110" width="110" height="60" rx="8" fill="#E7E9E6"></rect><rect x="224" y="110" width="110" height="60" rx="8" fill="#E7E9E6"></rect><rect x="20" y="190" width="110" height="60" rx="8" fill="#E7E9E6"></rect><rect x="224" y="190" width="110" height="60" rx="8" fill="#E7E9E6"></rect>
+<circle cx="177" cy="140" r="16" fill="#DCEFF2"></circle>
+<path d="M120 250 V180 H180 V100 H230 V70" fill="none" stroke="{{ accentFill }}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 7"><animate attributeName="stroke-dashoffset" from="26" to="0" dur="0.8s" repeatCount="indefinite"></animate></path>
+<text x="279" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#C2381A" font-family="Outfit, sans-serif">{{ selName }}</text>
+<g style="{{ walkDot }}"><circle cx="120" cy="250" r="7" fill="{{ accentFill }}" stroke="#FFFFFF" stroke-width="2.5"></circle></g>
+</svg>
+<div style="margin: 0 18px; padding: 14px 16px; border-radius: 16px; background: {{ accentFill }}; color: #FFFFFF; font-size: 16px; font-weight: 700">{{ walkNow }}</div>
+</div>
+</sc-if>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: 10px 20px 24px; border-radius: 24px 24px 0 0; background: #FFFFFF; box-shadow: 0 -8px 24px rgba(0,0,0,0.18)">
+<span style="display: block; width: 40px; height: 4px; border-radius: 2px; background: #E1E4E1; margin: 0 auto 12px"></span>
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px">
+<div style="min-width: 0"><p style="margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: #10201C">{{ selName }}</p><p style="margin: 2px 0 0; font-size: 13px; color: #5C6661">{{ selWhere }}</p></div>
+<div style="text-align: right"><p style="margin: 0; font-size: 20px; font-weight: 800; color: {{ accentFill }}">{{ walkMins }}</p><p style="margin: 0; font-size: 12px; color: #5C6661">{{ walkLeft }}</p></div>
+</div>
+<p style="margin: 10px 0 0; font-size: 13px; font-weight: 600; color: {{ accentFill }}">{{ routeLine }}</p>
+<div style="margin-top: 8px; height: 5px; border-radius: 3px; background: #EEF0EE; overflow: hidden"><span style="{{ walkBar }}"></span></div>
+<div style="margin-top: 12px; display: flex; gap: 8px">
+<button onClick="{{ toggleWalkMode }}" style="width: 120px; height: 52px; border-radius: 15px; border: 1.5px solid #10201C; background: #FFFFFF; color: #10201C; font-family: Outfit, sans-serif; font-weight: 700; font-size: 15px; cursor: pointer">{{ walkModeBtn }}</button>
+<button onClick="{{ walkNext }}" style="flex: 1; height: 52px; border-radius: 15px; border: none; background: #10201C; color: #FFFFFF; font-family: Outfit, sans-serif; font-weight: 700; font-size: 15px; cursor: pointer">{{ walkBtn }}</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isArrive }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 6; background: rgba(16,32,28,0.55); display: flex; align-items: flex-end; animation: ywFade 0.25s ease-out both">
+<div style="width: 100%; padding: 22px 22px 30px; box-sizing: border-box; border-radius: 26px 26px 0 0; background: #FFFFFF; animation: ywRise 0.4s cubic-bezier(0.2,0.8,0.2,1) both">
+<div style="display: flex; align-items: center; gap: 12px"><sc-if value="{{ selHasLogo }}" hint-placeholder-val="{{ false }}"><img src="{{ selLogo }}" alt="" style="width: 48px; height: 48px; border-radius: 12px; object-fit: cover; box-shadow: 0 0 0 1px #EEF0EE"></sc-if><sc-if value="{{ selNoLogo }}" hint-placeholder-val="{{ true }}"><span style="{{ selBadge }}">{{ selIni }}</span></sc-if><div><p style="margin: 0; font-size: 13px; color: #5C6661">You've arrived</p><p style="margin: 0; font-size: 22px; font-weight: 800">{{ selName }}</p></div></div>
+<div style="margin-top: 16px; padding: 18px; border-radius: 18px; background: #FFF1EC; text-align: center">
+<p style="margin: 0; font-size: 13px; color: #C2381A; font-weight: 600">{{ arriveLabel }}</p>
+<p style="margin: 4px 0 0; font-size: 38px; font-weight: 800; color: #FF5B3A; letter-spacing: -0.03em">{{ selDeal }}</p>
+<p style="margin: 2px 0 0; font-size: 15px">{{ selWhat }}</p>
+<sc-if value="{{ codeShown }}" hint-placeholder-val="{{ false }}"><p style="margin: 14px auto 0; padding: 12px; width: 220px; border-radius: 12px; border: 2px dashed #FF5B3A; background: #FFFFFF; font-family: 'DM Mono', monospace; font-size: 22px; letter-spacing: 0.12em; animation: ywRise 0.3s ease-out both">{{ offerCode }}</p><p style="margin: 6px 0 0; font-size: 12px; color: #5C6661">Show this at the counter</p></sc-if>
+</div>
+<div style="margin-top: 16px; display: flex; gap: 8px">
+<sc-if value="{{ codeHidden }}" hint-placeholder-val="{{ true }}"><button onClick="{{ showCode }}" style="flex: 1; height: 54px; border-radius: 16px; border: 1.5px solid #10201C; background: #FFFFFF; font-family: Outfit, sans-serif; font-weight: 700; font-size: 15px; cursor: pointer">Show code</button></sc-if>
+<button onClick="{{ toPay }}" style="flex: 1; height: 54px; border-radius: 16px; border: none; background: {{ accentFill }}; color: #FFFFFF; font-family: Outfit, sans-serif; font-weight: 700; font-size: 15px; cursor: pointer">Pay with wallet</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPay }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 6; background: #FFFFFF; display: flex; flex-direction: column; animation: ywIn 0.3s ease-out both">
+<div style="padding: 14px 18px 0; display: flex; align-items: center; gap: 10px"><button onClick="{{ backHome }}" aria-label="Close" style="width: 40px; height: 40px; border-radius: 20px; border: 1px solid #E7E9E6; background: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10201C" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button><p style="margin: 0; font-size: 17px; font-weight: 700">Pay at {{ selName }}</p></div>
+<div style="margin: 18px 22px 0; padding: 20px; border-radius: 22px; background: #10201C; color: #FFFFFF; position: relative; overflow: hidden">
+<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.8">GCC wallet</p>
+<p style="margin: 8px 0 0; font-size: 30px; font-weight: 800">{{ balanceLine }}</p>
+<p style="margin: 4px 0 0; font-size: 13px; opacity: 0.8">One balance · all six countries</p>
+<img src="assets/773f9a413cd2864d328f252ddaa21452.svg" alt="" style="position: absolute; right: 18px; top: 18px; width: 34px; height: 44px; opacity: 0.9">
+</div>
+<div style="margin: 18px 22px 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<div style="display: flex; justify-content: space-between"><span style="color: #5C6661">Bill</span><span>{{ subtotal }}</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #5C6661">Offer · {{ selDeal }}</span><span style="color: #FF5B3A; font-weight: 600">{{ discountLine }}</span></div>
+<div style="height: 1px; background: #EEF0EE"></div>
+<div style="display: flex; justify-content: space-between; font-size: 20px; font-weight: 800"><span>Total</span><span>{{ totalLine }}</span></div>
+<div style="display: flex; justify-content: space-between; padding: 12px 14px; border-radius: 12px; background: #FFF4DC"><span style="color: #7A5A12">You earn</span><span style="font-weight: 700; color: #7A5A12">{{ earnLine }}</span></div>
+</div>
+<p style="margin: 14px 22px 0; font-size: 12px; color: #8A938F">Demo payment. No real money moves.</p>
+<div style="margin-top: auto; padding: 16px 22px 28px"><button onClick="{{ doPay }}" style="width: 100%; height: 58px; border-radius: 16px; border: none; background: {{ accentFill }}; color: #FFFFFF; font-family: Outfit, sans-serif; font-weight: 800; font-size: 17px; cursor: pointer; box-shadow: 0 8px 20px rgba(16,32,28,0.16)">Pay {{ totalLine }}</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPaid }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 6; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 30px; text-align: center; animation: ywFade 0.3s ease-out both">
+<div style="width: 92px; height: 92px; border-radius: 50%; background: {{ accentFill }}; display: flex; align-items: center; justify-content: center; animation: ywPearl 0.6s cubic-bezier(0.3,1.6,0.5,1) both"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="100" stroke-dasharray="100" style="stroke-dashoffset: 100; animation: ywDraw 0.5s ease-out 0.35s forwards"></path></svg></div>
+<h1 style="margin: 22px 0 0; font-size: 28px; font-weight: 800; letter-spacing: -0.03em">Paid {{ totalLine }}</h1>
+<p style="margin: 6px 0 0; font-size: 15px; color: #5C6661">at {{ selName }} · {{ mall }}</p>
+<p style="margin: 22px 0 0; padding: 10px 16px; border-radius: 20px; background: #FFF4DC; color: #7A5A12; font-weight: 700; animation: ywRise 0.4s ease-out 0.6s both">{{ paidEarned }}</p>
+<p style="margin: 10px 0 0; font-size: 14px; color: #5C6661; animation: ywFade 0.4s ease-out 0.9s both">New balance {{ balanceLine }} · {{ paidSub }}</p>
+<button onClick="{{ backHome }}" style="margin-top: 30px; width: 100%; height: 54px; border-radius: 16px; border: none; background: #10201C; color: #FFFFFF; font-family: Outfit, sans-serif; font-weight: 700; font-size: 16px; cursor: pointer">Back to explore</button>
+</div>
+</sc-if>
+
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 80px; background: #FFFFFF; border-top: 1px solid #EEF0EE; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 4px 18px; box-sizing: border-box">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
+<button onClick="{{ n.click }}" style="{{ n.style }}"><span style="{{ n.pill }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ n.icon }}"></path></svg></span>{{ n.label }}</button>
+</sc-for>
+</nav>
+</div>
+</sc-if>
+
+</div>
+</template>
+<script src="react.js"></script>
+<script>
+(function () {
+  var TPL = document.getElementById('dc-template').content;
+  var ATTR = { 'class': 'className', 'for': 'htmlFor', 'onclick': 'onClick', 'onchange': 'onChange', 'oninput': 'onInput',
+    'inputmode': 'inputMode', 'autocomplete': 'autoComplete', 'tabindex': 'tabIndex', 'readonly': 'readOnly', 'maxlength': 'maxLength',
+    'colspan': 'colSpan', 'rowspan': 'rowSpan', 'crossorigin': 'crossOrigin', 'srcset': 'srcSet', 'contenteditable': 'contentEditable',
+    'xlink:href': 'xlinkHref', 'xml:space': 'xmlSpace' };
+  var HOLE = /\{\{\s*([^}]*?)\s*\}\}/g, ONE = /^\s*\{\{\s*([^}]*?)\s*\}\}\s*$/;
+  function look(expr, scope) {
+    if (expr === 'true') return true; if (expr === 'false') return false;
+    if (expr === 'null') return null; if (/^-?\d+(\.\d+)?$/.test(expr)) return Number(expr);
+    if (/^(['"]).*\1$/.test(expr)) return expr.slice(1, -1);
+    var parts = expr.split('.'), v = scope;
+    for (var i = 0; i < parts.length; i++) { if (v == null) return undefined; v = v[parts[i]]; }
+    return v;
+  }
+  function interp(str, scope) {
+    var one = str.match(ONE); if (one) return look(one[1], scope);
+    if (str.indexOf('{{') < 0) return str;
+    return str.replace(HOLE, function (_, e) { var v = look(e, scope); return v == null || v === false ? '' : String(v); });
+  }
+  function camel(p) { return p.replace(/-([a-z])/g, function (_, c) { return c.toUpperCase(); }); }
+  function styleObj(str) {
+    var out = {}, depth = 0, cur = '', decls = [];
+    for (var i = 0; i < str.length; i++) { var ch = str[i];
+      if (ch === '(') depth++; else if (ch === ')') depth--;
+      if (ch === ';' && depth === 0) { decls.push(cur); cur = ''; } else cur += ch; }
+    decls.push(cur);
+    decls.forEach(function (d) { var k = d.indexOf(':'); if (k < 0) return;
+      var p = d.slice(0, k).trim(), v = d.slice(k + 1).trim(); if (!p) return;
+      if (p.indexOf('--') === 0) out[p] = v;
+      else { if (p.indexOf('-ms-') === 0) p = p.slice(1); var c = camel(p); if (/^(webkit|moz|o)[A-Z]/.test(c)) c = c[0].toUpperCase() + c.slice(1); out[c] = v; } });
+    return out;
+  }
+  var key = 0;
+  function kids(node, scope, parentTag) {
+    var out = [];
+    node.childNodes.forEach(function (c, i) { var r = conv(c, scope, parentTag, i); if (Array.isArray(r)) out.push.apply(out, r); else if (r != null) out.push(r); });
+    return out;
+  }
+  function conv(n, scope, parentTag, idx) {
+    if (n.nodeType === 3) {
+      var t = n.nodeValue;
+      if (/^\s*$/.test(t) && (parentTag === 'select' || parentTag === 'svg' || parentTag === 'g')) return null;
+      var v = interp(t, scope);
+      return v == null || v === false || v === true ? null : v;
+    }
+    if (n.nodeType !== 1) return null;
+    var tag = n.localName;
+    if (tag === 'sc-if') {
+      var on = interp(n.getAttribute('value') || '', scope);
+      return on ? React.createElement(React.Fragment, { key: 'if' + idx }, kids(n, scope, parentTag)) : null;
+    }
+    if (tag === 'sc-for') {
+      var list = interp(n.getAttribute('list') || '', scope) || [], as = n.getAttribute('as') || 'item';
+      return React.createElement(React.Fragment, { key: 'for' + idx }, list.map(function (item, i) {
+        var s2 = Object.create(scope); s2[as] = item;
+        return React.createElement(React.Fragment, { key: i }, kids(n, s2, parentTag)); }));
+    }
+    var props = { key: idx }, isSvg = n.namespaceURI === 'http://www.w3.org/2000/svg';
+    for (var a = 0; a < n.attributes.length; a++) {
+      var at = n.attributes[a], name = at.name;
+      if (name.indexOf('hint-placeholder') === 0) continue;
+      var val = interp(at.value, scope);
+      if (val === undefined || val === null) continue;
+      if (name === 'style') { props.style = typeof val === 'string' ? styleObj(val) : val; continue; }
+      var rn = ATTR[name] || (name.indexOf('aria-') === 0 || name.indexOf('data-') === 0 ? name : (name.indexOf('-') > 0 ? camel(name) : name));
+      if (val === false && rn.indexOf('aria-') !== 0) continue;
+      if (rn === 'value' && (tag === 'input' || tag === 'select' || tag === 'textarea') && !n.hasAttribute('onchange') && !n.hasAttribute('oninput')) rn = 'defaultValue';
+      props[rn] = val;
+    }
+    var ch = kids(n, scope, tag);
+    if (tag === 'input' || tag === 'img' || tag === 'br' || tag === 'hr') return React.createElement(tag, props);
+    return React.createElement.apply(null, [tag, props].concat(ch));
+  }
+  window.DCLogic = class DCLogic extends React.Component {
+    render() {
+      var vals = this.renderVals ? this.renderVals() : {};
+      var out = kids(TPL, vals, null);
+      return React.createElement(React.Fragment, null, out);
+    }
+  };
+  window.__dcMount = function (Comp, props) {
+    var root = ReactDOM.createRoot(document.getElementById('app'));
+    root.render(React.createElement(Comp, props));
+  };
+})();
+</script>
+<script>
+
+
+var PART = 6;
+var INK = '#10201C', CORAL = '#FF5B3A', GOLD = '#F5B32E';
+var THEMES = {
+  none: { accent: '#10201C', soft: '#F3F4F2', name: '' },
+  bh: { accent: '#C21F3A', soft: '#FCEAED', name: 'Bahrain red' },
+  sa: { accent: '#127347', soft: '#E5F3EB', name: 'Saudi green' },
+  ae: { accent: '#E0342F', soft: '#FDECEA', name: 'UAE red' },
+  qa: { accent: '#8A1538', soft: '#F7E7EC', name: 'Qatar maroon' },
+  kw: { accent: '#0B7768', soft: '#E3F2EF', name: 'Kuwait green' },
+  om: { accent: '#557A26', soft: '#EEF4E5', name: 'Oman green' }
+};
+var CITIES = { bh: ['Manama', 'Muharraq', 'Riffa', 'Isa Town'], sa: ['Al Khobar', 'Dhahran', 'Dammam', 'Riyadh', 'Jeddah'], ae: ['Dubai', 'Abu Dhabi', 'Sharjah'], qa: ['Doha', 'Lusail', 'Al Wakrah'], kw: ['Kuwait City', 'Salmiya', 'Hawalli'], om: ['Muscat', 'Salalah', 'Sohar'] };
+var PHOTOS = { bh: [0, 1, 2, 3, 4, 5, 6], sa: [7], ae: [8], qa: [9], kw: [10], om: [11] };
+var STORE_OFFERS = [
+  { store: 'H&M', cat: 'Fashion', deal: '20% off', what: 'Selected styles', ini: 'H&M', bg: '#FDE7E1', fg: '#B3261E', where: 'Ground floor · 40 m' },
+  { store: 'Montblanc', cat: 'Luxury', deal: '15% off', what: 'Selected accessories', ini: 'MB', bg: '#EDEDED', fg: '#111111', where: 'Ground floor · 70 m' },
+  { store: 'EL&N London', cat: 'Dining', deal: '20% off', what: 'Any hot drink', ini: 'EL&N', bg: '#FBE3E6', fg: '#B8893A', where: 'Ground floor · 90 m' },
+  { store: 'Virgin Megastore', cat: 'Entertainment', deal: '10% off', what: 'Gaming accessories', ini: 'VM', bg: '#FDE3E3', fg: '#C8102E', where: 'Level 1 · 120 m' },
+    { store: 'Adidas', cat: 'Sports', deal: '15% off', what: 'Selected training wear', ini: 'AD', bg: '#E9ECEF', fg: '#111111', where: 'Level 2 · 110 m' },
+  { store: 'Zara', cat: 'Fashion', deal: '15% off', what: 'Seasonal styles', ini: 'ZA', bg: '#EFEFEF', fg: '#111111', where: 'Ground floor · 80 m' },
+  { store: 'Nike', cat: 'Sports', deal: '20% off', what: 'Selected running shoes', ini: 'NK', bg: '#FFF0E6', fg: '#C2410C', where: 'Level 1 · 130 m' },
+  { store: 'Mango', cat: 'Fashion', deal: '10% off', what: 'Selected essentials', ini: 'MG', bg: '#F5EEE4', fg: '#6B4F2A', where: 'Level 1 · 100 m' },
+  { store: 'Starbucks', cat: 'Dining', deal: '2 for 1', what: 'Selected iced drinks', ini: 'SB', bg: '#E2F1E8', fg: '#00704A', where: 'Level 1 · 60 m' },
+  { store: 'Puma', cat: 'Sports', deal: '15% off', what: 'Selected activewear', ini: 'PU', bg: '#F2F2F2', fg: '#111111', where: 'Level 1 · 140 m' }
+];
+var DIRECTORY = [["Abdul Samad Al Qurashi", "G"], ["Abu Dhabi Commercial Bank", "G"], ["Accessorize", "G"], ["Adventure HQ", "G"], ["Afnan", "G"], ["African Eastern", "G"], ["Ahmed Al Maghribi Perfumes", "G"], ["Al Futtaim Auto Centres", "G"], ["Al Hajis Perfume", "G"], ["Al Motahajiba", "G"], ["Al Rawnaq Perfumes", "G"], ["Alfoah Perfumes", "G"], ["Allbirds", "G"], ["Amit Care", "G"], ["Amouage", "G"], ["Aramex", "G"], ["Armani", "G"], ["Aroma Optics", "G"], ["Asics", "G"], ["Aster Opticals", "G"], ["Asteri", "G"], ["ATELIER REBUL", "G"], ["Atyab Al Marshoud", "G"], ["Aurora", "G"], ["Avanti by Rivoli Vision", "G"], ["Barbour", "G"], ["Bare", "G"], ["BBK", "G"], ["Be Steam", "G"], ["Beauty Blends", "G"], ["Belhasa Driving Center", "G"], ["Bin Yaber Driving School", "G"], ["Binghatti", "G"], ["BinSina Pharmacy", "G"], ["Bizou", "G"], ["Black Stone", "G"], ["Blends (Khaltat)", "G"], ["BON (Best of Nature)", "G"], ["Boots", "G"], ["Bordeaux", "G"], ["Brand For Less", "G"], ["Bubee Drinks Café", "G"], ["Bukhoor Aldar", "G"], ["Calliope (Opening Soon)", "G"], ["Calvin Klein", "G"], ["CARAMEL Bath & Body", "G"], ["Carter's", "G"], ["Cavalieri", "G"], ["Cerruti 1881", "G"], ["Chanel Beauty", "G"], ["Charlotte Tilbury", "G"], ["Chic", "G"], ["Chloé", "G"], ["Citizen", "G"], ["Abrar Perfume", "L1"], ["Ace", "L1"], ["ADCB", "L1"], ["Aeropostale", "L1"], ["Affordables", "L1"], ["Ahmed Seddiqi", "L1"], ["Aigner", "L1"], ["Al Amin Opticals", "L1"], ["Al Ansari Exchange", "L1"], ["Al Dalal", "L1"], ["Al Fardan Exchange", "L1"], ["Al Ghurair Exchange", "L1"], ["Al Hajis Perfumes", "L1"], ["Al Jaber Optical", "L1"], ["Al Mokhtar Gold", "L1"], ["Al Muznah Fashion", "L1"], ["Al Nibras Watches", "L1"], ["Al Zain", "L1"], ["ALASEEL", "L1"], ["Aldo Accessories", "L1"], ["Alkem", "L1"], ["Amaar Jewels", "L1"], ["Anfasic Dokhoon", "L1"], ["Anita Dongre", "L1"], ["Antler", "L1"], ["APM Monaco", "L1"], ["Argento", "L1"], ["Armani Exchange", "L1"], ["Aroma Tierra", "L1"], ["Asia Jewellers", "L1"], ["Aster Pharmacy", "L1"], ["Bahrain Finance Company", "L1"], ["Bahrain Jewellery Centre", "L1"], ["Bahrain Pharmacy", "L1"], ["Bally", "L1"], ["Balmain", "L1"], ["BARE", "L1"], ["Basel Watch", "L1"], ["Batelco", "L1"], ["Bath & Body Works", "L1"], ["Bayt Al Saboun Al Loubnani", "L1"], ["BCBG", "L1"], ["Beefurb", "L1"], ["Below Zero", "L1"], ["Better Life", "L1"], ["Boggi", "L1"], ["Boss", "L1"], ["Breitling", "L1"], ["Cabello Lounge", "L1"], ["Call It Spring", "L1"], ["Carolina Herrera", "L1"], ["Carrefour", "L1"], ["Carter & White", "L1"], ["CAT", "L1"], ["CH Carolina Herrera", "L1"], ["Chattels & More", "L1"], ["5.11", "L2"], ["Adidas", "L2"], ["Adidas Kids", "L2"], ["Ah Khunji", "L2"], ["Ahmed Al Maghribi Perfumes", "L2"], ["Aisha's", "L2"], ["Al Ansari Exchange Kiosk", "L2"], ["Al Ansari Exchange Pop Up", "L2"], ["Al Fares Textiles", "L2"], ["Al Haramain Perfumes", "L2"], ["Al Madani Tailoring", "L2"], ["Al Masroor Jewellery", "L2"], ["ALDO", "L2"], ["Ali Al Jazeeri Trading", "L2"], ["Allen Solly", "L2"], ["ALYMWNDW", "L2"], ["American Eagle Outfitters", "L2"], ["American Tourister", "L2"], ["Amina Gallery", "L2"], ["Annabelle", "L2"], ["Anta", "L2"], ["Arada Real Estate", "L2"], ["Ardene", "L2"], ["Aroma Di Lamore", "L2"], ["Arrow", "L2"], ["Asgharali", "L2"], ["Ashrafs – Sony", "L2"], ["Athlete's Co.", "L2"], ["Atyab Al Sheekh", "L2"], ["Being Human", "L2"], ["Benefit", "L2"], ["Bershka", "L2"], ["Beyond the Street", "L2"], ["BH Plug", "L2"], ["Birkenstock", "L2"], ["Black Clover", "L2"], ["BRANDS", "L2"], ["Calzedonia", "L2"], ["Caramelo Kids", "L2"], ["Carmen Perfumes", "L2"], ["Celio", "L2"], ["Centrepoint", "L2"], ["Charles & Keith", "L2"], ["Charlott's", "L2"], ["Choice", "L2"], ["Claire's", "L2"], ["196 Telecom", "L2"]];
+var MAP_EXTRA = [["H&M", "G"], ["Montblanc", "G"], ["Zara", "G"], ["EL&N London", "G"], ["Virgin Megastore", "L1"], ["Nike", "L1"], ["Mango", "L1"], ["Starbucks", "L1"], ["Puma", "L1"]];
+var MAP_CATS = [
+  [/perfume|oud|bukhoor|atyab|aroma|afnan|amouage|qurashi|khaltat|blends|dokhoon|haramain|hajis|carmen|bath|saboun|caramel/i, 'Perfume & beauty', '#F6E9F7', '#7A2E80'],
+  [/exchange|bank|bbk|adcb|finance|aramex|batelco|zain|telecom|driving|real estate|binghatti|arada|plug|sony/i, 'Services', '#E8EEF8', '#2B4A7A'],
+  [/optic|vision/i, 'Optics', '#E4F3F4', '#1D5A60'],
+  [/pharmacy|care|boots|binsina|better life/i, 'Health', '#E6F4EA', '#1E6B3A'],
+  [/gold|jewel|watch|seddiqi|breitling|citizen|argento|apm|amaar|masroor/i, 'Jewellery & watches', '#FFF3D6', '#7A5A12'],
+  [/caf|drinks|lounge|starbucks|el&n|below zero|beefurb/i, 'Food & drinks', '#FFEADF', '#9A3A12'],
+  [/carrefour|centrepoint|brand for less|affordables|ace|brands/i, 'Big stores', '#EEEDE8', '#4A4636'],
+  [/./, 'Fashion & more', '#F3F4F2', '#3E4C47']
+];
+var FLOOR_NAMES = { G: 'Ground floor', L1: 'Level 1', L2: 'Level 2' };
+var LOGOS = {"h&m": "assets/4eff28205670ea4b112e76653ea4405d.png", "montblanc": "assets/d4b8d2264f4d6acf8bdb039741a4860f.png", "virgin megastore": "assets/a30b6d9c3158a89e71f8d3815c83b496.png", "adidas": "assets/702e8357f7368a0d80752a988e006979.png", "zara": "assets/f99773ba6bbd16c93f980963fb6a81c5.png", "nike": "assets/93423915188917903e85d5e9e44ec5b7.png", "mango": "assets/5797e1f65f01538676928444aff4d933.png", "starbucks": "assets/e60ee603790bbb213b8f728d0f244852.png", "puma": "assets/4c9c79c0466e34f41a2fef591c574827.png", "el&n london": "assets/1dea170db11d01db8eba183965dc8db4.png"};
+var PLACES = {"bh": [["Muharraq Nights", "Muharraq · Event happening now", "Festivals", 17, "Trending now"], ["City Centre Bahrain", "Seef District · Shopping and dining", "Malls", 13], ["The Avenues Bahrain", "Bahrain Bay · Waterfront shopping", "Malls", 12], ["Marassi Galleria", "Diyar Al Muharraq · Shopping and dining", "Malls", 14], ["Seef Mall", "Seef District · Shops and cafés", "Malls", 15], ["Bahrain Fort", "Qal’at al-Bahrain · UNESCO site", "Heritage", 2], ["Al Fateh Grand Mosque", "Juffair · Landmark", "Heritage", 1], ["Tree of Life", "Southern desert · Landmark", "Heritage", 3], ["Bait Siyadi", "Pearling Path · Muharraq", "Heritage", 18], ["Bab Al Bahrain", "Manama Souq · cafés and crafts", "Heritage", 16]], "sa": [["Al Rashid Mall", "Al Khobar · Shopping and dining", "Malls", null], ["Mall of Dhahran", "Dhahran · Shopping and dining", "Malls", null], ["Ithra", "Dhahran · Culture centre", "Heritage", null], ["Al Khobar Corniche", "Al Khobar · Waterfront walk", "Heritage", null]], "ae": [["Mall of the Emirates", "Al Barsha · Shopping and dining", "Malls", null], ["The Dubai Mall", "Downtown Dubai · Shopping", "Malls", null], ["Al Fahidi", "Bur Dubai · Heritage district", "Heritage", null], ["Dubai Creek", "Deira · Souqs and abras", "Heritage", null], ["Burj Khalifa", "Downtown Dubai · Landmark", "Heritage", 8]], "qa": [["Doha Festival City", "Doha · Shopping and dining", "Malls", null], ["Place Vendôme", "Lusail · Shopping", "Malls", null], ["Souq Waqif", "Doha · Heritage souq", "Heritage", null], ["Museum of Islamic Art", "Doha · Museum", "Heritage", null], ["Doha Corniche", "Doha · Waterfront", "Heritage", 9]], "kw": [["The Avenues", "Al Rai · Shopping and dining", "Malls", null], ["360 Mall", "Zahra · Shopping", "Malls", null], ["Souq Al Mubarakiya", "Kuwait City · Heritage souq", "Heritage", null], ["Kuwait Towers", "Kuwait City · Landmark", "Heritage", 10]], "om": [["Muscat Grand Mall", "Muscat · Shopping and dining", "Malls", null], ["Mall of Muscat", "Muscat · Shopping", "Malls", null], ["Muttrah Souq", "Muttrah · Heritage souq", "Heritage", null], ["Sultan Qaboos Grand Mosque", "Muscat · Landmark", "Heritage", 11]]};
+var MALL_LOGOS = { "City Centre Bahrain": "assets/25b649fc31d348e0e4b3e7239244c7e0.png", "Seef Mall": "assets/35858a6d0e0946c4a7e25fcb084d2e1c.png" };
+var FEATURED = { bh: 1 };
+var CUR = { bh: 'BD', sa: 'SAR', ae: 'AED', qa: 'QAR', kw: 'KD', om: 'OMR' };
+var STORE_CATS = ['All', 'Fashion', 'Food', 'Sports', 'Others'];
+var CAT_GROUP = { Fashion: 'Fashion', Dining: 'Food', Sports: 'Sports', Luxury: 'Others', Entertainment: 'Others', Books: 'Others', Home: 'Others' };
+var CAT_FOR_INTEREST = { fashion: 'Fashion', food: 'Dining', tech: 'Entertainment', books: 'Books', sports: 'Sports', events: 'Entertainment', beauty: 'Luxury' };
+var DIAL = { bh: '+973', sa: '+966', ae: '+971', qa: '+974', kw: '+965', om: '+968' };
+var COUNTRIES = [
+  { id: 'bh', code: 'BH', name: 'Bahrain', ar: 'البحرين', short: 'Bahrain', city: 'Manama', cityAr: 'المنامة', mall: 'City Centre Bahrain' },
+  { id: 'sa', code: 'SA', name: 'Saudi Arabia', ar: 'السعودية', short: 'Saudi', city: 'Al Khobar', cityAr: 'الخبر', mall: 'Al Rashid Mall' },
+  { id: 'ae', code: 'AE', name: 'UAE', ar: 'الإمارات', short: 'UAE', city: 'Dubai', cityAr: 'دبي', mall: 'Mall of the Emirates' },
+  { id: 'qa', code: 'QA', name: 'Qatar', ar: 'قطر', short: 'Qatar', city: 'Doha', cityAr: 'الدوحة', mall: 'Doha Festival City' },
+  { id: 'kw', code: 'KW', name: 'Kuwait', ar: 'الكويت', short: 'Kuwait', city: 'Kuwait City', cityAr: 'مدينة الكويت', mall: 'The Avenues' },
+  { id: 'om', code: 'OM', name: 'Oman', ar: 'عُمان', short: 'Oman', city: 'Muscat', cityAr: 'مسقط', mall: 'Muscat Grand Mall' }
+];
+var INTERESTS = [
+  { id: 'fashion', label: 'Fashion', hint: 'Clothes, shoes', badge: 'H&M', bg: '#FDE7E1', fg: '#B3261E', title: '20% off selected styles', store: 'H&M', dist: '40 m', tag: 'Today' },
+  { id: 'food', label: 'Food & coffee', hint: 'Cafés, restaurants', badge: 'Café', bg: '#FFF1D6', fg: '#7A4E00', title: 'Double points on coffee', store: 'Café Palm', dist: '90 m', tag: 'Till 6pm' },
+  { id: 'tech', label: 'Electronics', hint: 'Phones, audio', badge: 'VM', bg: '#E6E9F5', fg: '#2B3A7A', title: '10% off headphones', store: 'Virgin Megastore', dist: '120 m', tag: 'This week' },
+  { id: 'beauty', label: 'Beauty', hint: 'Perfume, skincare', badge: 'Glow', bg: '#FBE6EF', fg: '#8E2350', title: 'Free gift with any purchase', store: 'Glow Beauty', dist: '60 m', tag: 'Today' },
+  { id: 'kids', label: 'Kids', hint: 'Toys, clothes', badge: 'Kids', bg: '#FFF4CC', fg: '#6B5414', title: 'Buy 2 toys, get 1 free', store: 'Little Steps', dist: '150 m', tag: 'Weekend' },
+  { id: 'heritage', label: 'Heritage', hint: 'Forts, museums, souqs', badge: 'Fort', bg: '#F6EBD8', fg: '#7A4A12', title: 'Guided tour with 2× points', store: 'Old Souq walk', dist: '1.2 km', tag: 'Tonight' },
+  { id: 'culture', label: 'Art & culture', hint: 'Galleries, crafts, shows', badge: 'Art', bg: '#EEE6F6', fg: '#4B2A7A', title: 'Free craft workshop', store: 'Local gallery', dist: '800 m', tag: 'Weekend' },
+  { id: 'events', label: 'Events & festivals', hint: 'Concerts, night markets', badge: 'Live', bg: '#FFE9E3', fg: '#A3321A', title: 'Early entry for members', store: 'Night festival', dist: '2 km', tag: 'This week' },
+  { id: 'sports', label: 'Sports', hint: 'Football, motorsport, gyms', badge: 'Fit', bg: '#E3F1EA', fg: '#1E5C3F', title: 'Day pass, 30% off', store: 'City gym', dist: '300 m', tag: 'Today' },
+  { id: 'outdoors', label: 'Beaches & outdoors', hint: 'Beaches, parks, desert', badge: 'Sea', bg: '#E2F0F1', fg: '#1D5A60', title: 'Beach day pass deal', store: 'Beach club', dist: '5 km', tag: 'Weekend' },
+  { id: 'books', label: 'Books', hint: 'Books, stationery', badge: 'Bay', bg: '#EDEAE4', fg: '#3D3A33', title: 'Extra points on all books', store: 'Bay Books', dist: '110 m', tag: 'This week' }
+];
+var Q = {
+  lang: { kicker: 'Language · اللغة', title: 'Which language?', hint: 'You can switch any time.', type: 'list', key: 'lang',
+    opts: [{ id: 'en', code: 'EN', label: 'English', hint: 'Continue in English' }, { id: 'ar', code: 'ع', label: 'العربية', hint: 'تابع بالعربية' }] },
+  name: { kicker: 'About you', title: 'What should we call you?', hint: 'So the app can greet you. You can skip this.', type: 'name' },
+  city: { kicker: 'Where', type: 'list', key: 'city' },
+  phone: { kicker: 'Save your setup', title: "What's your mobile number?", hint: "We'll text you a code. This keeps your points and wallet safe.", type: 'phone' },
+  otp: { kicker: 'Save your setup', title: 'Enter the 4-digit code', type: 'otp' },
+  details: { kicker: 'Save your setup', title: 'A few details', hint: 'We only use these for your offers and wallet.', type: 'details' },
+  status: { kicker: 'About you', title: 'Do you live here or are you visiting?', hint: 'We change what we suggest for each.', type: 'list', key: 'status',
+    opts: [{ id: 'live', code: '⌂', label: 'I live here', hint: 'Weekend deals, new openings, offers near home' }, { id: 'visit', code: '✈', label: "I'm visiting", hint: 'Must-see places, welcome offers, help getting around' }] },
+  country: { kicker: 'Where', type: 'cards', key: 'country' },
+  from: { kicker: 'Where', title: 'Where are you visiting from?', hint: 'Your points and wallet come with you.', type: 'list', key: 'from' },
+  company: { kicker: 'Your trips', title: "Who's usually with you?", hint: 'We show places and offers that fit.', type: 'list', key: 'company',
+    opts: [{ id: 'solo', code: '1', label: 'Just me', hint: 'Quick and easy' }, { id: 'friends', code: '2+', label: 'Friends', hint: 'Food, hangouts, group deals' }, { id: 'family', code: 'F', label: 'Family with kids', hint: 'Baby care rooms, kids offers, family parking' }, { id: 'work', code: 'W', label: 'Work', hint: 'Quiet cafés, fast routes' }] },
+  stay: { kicker: 'Your trip', title: 'How long are you staying?', hint: 'We plan offers around your time here.', type: 'list', key: 'stay',
+    opts: [{ id: 'day', code: '1d', label: 'A day trip', hint: 'Best of today' }, { id: 'weekend', code: '2d', label: 'A weekend', hint: 'Two or three days' }, { id: 'week', code: '7d', label: 'A week or more', hint: 'Time to settle in' }] },
+  interests: { kicker: 'What you like', title: 'What do you usually shop for?', hint: 'Pick any. Your offers will follow these.', type: 'grid', key: 'interests' },
+  move: { kicker: 'Getting around', title: 'How do you get around?', hint: 'We use it to pick the closest entrance.', type: 'list', key: 'move',
+    opts: [{ id: 'car', code: 'P', label: 'My car', hint: 'We show the closest parking' }, { id: 'taxi', code: 'T', label: 'Taxi or ride app', hint: 'We show the best drop-off' }, { id: 'foot', code: '→', label: 'On foot', hint: 'We show walking routes' }] },
+  alerts: { kicker: 'Offers', title: 'When should offers reach you?', hint: 'You can change this any time.', type: 'list', key: 'alerts',
+    opts: [{ id: 'store', code: '01', label: 'When I reach the store', hint: 'The offer shows up at the shop door. Our pick.' }, { id: 'mall', code: '02', label: 'Anywhere in the mall', hint: 'You hear about offers as soon as you walk in.' }, { id: 'off', code: '03', label: "Don't notify me", hint: "No pop-ups. You'll find offers in the app." }] },
+  points: { kicker: 'Wallet', title: 'What should we do with your points?', hint: 'One balance, earned and used in all six countries.', type: 'list', key: 'points',
+    opts: [{ id: 'auto', code: '01', label: 'Use them at checkout', hint: 'Points come off your bill automatically.' }, { id: 'save', code: '02', label: 'Save them for later', hint: 'Build your balance and use it when you choose.' }] }
+};
+var AR = { greet: ['صباح الخير', 'مساء الخير'], explore: 'استكشف ', your: '', inside: 'أنت داخل', openMap: 'افتح الخريطة الداخلية ←', stepFree: 'بدون درج',
+  setup: 'إعداداتك', edit: 'تعديل', across: 'طريقك في الخليج', offersVisit: 'عروض مختارة لك', offersLive: 'عروض قريبة من بيتك',
+  nav: ['استكشف', 'الخريطة', 'العروض', 'المحفظة', 'حسابي'] };
+var NAVICONS = ['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm3.5 5.5l-2 5-5 2 2-5z', 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14', 'M20 12l-8 8-9-9V3h8zM7.5 6a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z', 'M3 9a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM3 10h18M16 15h2', 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c1.5-4 4.5-6 8-6s6.5 2 8 6'];
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = this.fresh();
+  }
+  fresh() { return { walkMode: 'live', mapMode: 'indoor', mapFloor: 'G', mapQ: '', mapSel: null, tab: 'explore', history: [], sel: null, walkStep: 0, codeShown: false, balance: 400, earned: 0, placeCat: 'All', mallName: '', view: 'home', mallTab: 'offers', mallCat: 'All', floor: 'All', q: '', step: 'splash', lang: null, name: '', status: null, country: null, city: null, phone: '', otp: '', email: '', dob: '', gender: null, nat: '', from: null, company: null, stay: null, interests: [], move: null, stepFree: false, alerts: null, points: null }; }
+  componentDidMount() { this.startSplash(); }
+  componentWillUnmount() { clearTimeout(this.t1); clearTimeout(this.t2); }
+  startSplash() { clearTimeout(this.t1); this.t1 = setTimeout(() => { if (this.state.step === 'splash') this.setState({ step: 'lang' }); }, 4300); }
+  order(st) {
+    var s = st || this.state;
+    var cityStep = s.country === 'bh' ? [] : ['city'];
+    var visitSteps = s.status === 'visit';
+    if (PART <= 6) return ['lang', 'name', 'country', 'status'].concat(cityStep).concat(visitSteps ? ['from'] : []).concat(['company']).concat(visitSteps ? ['stay'] : []).concat(['interests', 'move', 'phone', 'otp', 'details']);
+    return ['lang', 'name', 'country', 'status'].concat(cityStep).concat(s.status === 'visit' ? ['from'] : []).concat(['company']).concat(s.status === 'visit' ? ['stay'] : []).concat(['interests', 'move', 'alerts', 'points']);
+  }
+  renderVals() {
+    var s = this.state, step = s.step, order = this.order(), idx = order.indexOf(step);
+    var th = THEMES[s.country] || THEMES.none, A = th.accent;
+    var country = COUNTRIES.find((c) => c.id === s.country) || COUNTRIES[0];
+    var ar = s.lang === 'ar';
+    var q = Q[step] || {};
+    var go = (st) => this.setState({ step: st });
+    var row = (on) => 'display: flex; align-items: center; gap: 12px; width: 100%; min-height: 62px; padding: 10px 14px; border-radius: 14px; text-align: left; font-family: Outfit, sans-serif; color: #10201C; cursor: pointer; transition: all 0.15s; ' + (on ? 'border: 1.5px solid ' + A + '; background: ' + th.soft + ';' : 'border: 1.5px solid #E7E9E6; background: #FFFFFF;');
+    var tick = (on) => 'width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; box-sizing: border-box; ' + (on ? 'background: ' + A + '; border: 6px solid ' + A + '; box-shadow: inset 0 0 0 3px #FFFFFF;' : 'border: 1.5px solid #C9CFCB;');
+    var lead = (on) => 'min-width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: DM Mono, monospace; font-size: 12px; font-weight: 500; flex-shrink: 0; ' + (on ? 'background: ' + A + '; color: #FFFFFF;' : 'background: #F3F4F2; color: #10201C;');
+
+    var title = q.title, hint = q.hint, opts = [];
+    if (step === 'country') {
+      title = 'Where are you right now?';
+      hint = 'You can change it any time.';
+      opts = COUNTRIES.map((c) => ({ id: c.id, code: c.code, label: c.name, hint: '', flag: c.id }));
+    } else if (step === 'status') {
+      title = 'Do you live in ' + country.name + ' or are you visiting?';
+      hint = 'We suggest different things for each.';
+      opts = [{ id: 'live', code: '⌂', label: 'I live in ' + country.name, hint: 'Weekend deals, new openings, offers near home' }, { id: 'visit', code: '✈', label: "I'm visiting " + country.name, hint: 'Must-see places, welcome offers, help getting around' }];
+    } else if (step === 'city') {
+      title = s.status === 'live' ? 'Which city do you live in?' : 'Which city are you in?';
+      hint = 'So we show the malls and places near you.';
+      opts = (CITIES[s.country] || CITIES.bh).map((c, i) => ({ id: c, code: String(i + 1).padStart(2, '0'), label: c, hint: '' }));
+    } else if (step === 'company') {
+      title = s.status === 'visit' ? "Who's with you on this trip?" : 'Who do you usually go out with?';
+      opts = Q.company.opts;
+    } else if (step === 'from') {
+      opts = COUNTRIES.filter((c) => c.id !== s.country).map((c) => ({ id: c.id, code: c.code, label: c.name, hint: '', flag: c.id })).concat([{ id: 'out', code: '··', label: 'Outside the GCC', hint: 'Welcome to the Gulf' }]);
+    } else if (step === 'interests') {
+      opts = INTERESTS;
+    } else if (q.opts) opts = q.opts;
+
+    var val = q.key ? s[q.key] : null;
+    var isOn = (id) => q.type === 'grid' ? s.interests.indexOf(id) !== -1 : val === id;
+    var mkPick = (id) => () => {
+      if (q.type === 'grid') { var a = s.interests.slice(); var k = a.indexOf(id); if (k === -1) a.push(id); else a.splice(k, 1); this.setState({ interests: a }); }
+      else { var o = {}; o[q.key] = id; if (q.key === 'country' && id !== s.country) o.city = null; this.setState(o); }
+    };
+    var optVals = opts.map((o) => {
+      var on = isOn(o.id);
+      var themeDot = step === 'country' ? 'min-width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: DM Mono, monospace; font-size: 12px; flex-shrink: 0; color: #FFFFFF; background: ' + THEMES[o.id].accent + ';' : lead(on);
+      var fl = { noFlag: !o.flag }; ['bh', 'sa', 'ae', 'qa', 'kw', 'om'].forEach((k) => { fl['flag_' + k] = o.flag === k; });
+      var phc = PHOTOS[o.flag] ? 'yw-bh-' + PHOTOS[o.flag][0] : '';
+      fl.photoClass = phc; fl.cardSub = '';
+      fl.cardStyle = 'position: relative; overflow: hidden; height: 128px; border-radius: 16px; padding: 0; cursor: pointer; font-family: Outfit, sans-serif; transition: transform 0.15s, box-shadow 0.15s; ' + (phc ? '' : 'background: ' + (THEMES[o.flag] || THEMES.none).accent + '; ') + (on ? 'border: none; box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 5.5px ' + A + '; transform: scale(0.97);' : 'border: none;');
+      fl.cardTick = 'position: absolute; top: 12px; right: 12px; width: 24px; height: 24px; border-radius: 50%; box-sizing: border-box; ' + (on ? 'background: #FFFFFF; border: 7px solid ' + A + ';' : 'border: 2px solid rgba(255,255,255,0.85);');
+      return Object.assign(fl, { label: o.label, hint: o.hint, code: o.code || '', on: on, pick: mkPick(o.id), rowStyle: row(on), tick: q.type === 'grid' ? 'position: absolute; top: 12px; right: 12px; width: 18px; height: 18px; border-radius: 6px; box-sizing: border-box; ' + (on ? 'background: ' + A + '; border: 5px solid ' + A + '; box-shadow: inset 0 0 0 2px #FFFFFF;' : 'border: 1.5px solid #C9CFCB;') : tick(on), lead: themeDot,
+        boxStyle: 'position: relative; display: flex; flex-direction: column; align-items: flex-start; height: 84px; padding: 14px; border-radius: 14px; text-align: left; font-family: Outfit, sans-serif; color: #10201C; cursor: pointer; ' + (on ? 'border: 1.5px solid ' + A + '; background: ' + th.soft + ';' : 'border: 1.5px solid #E7E9E6; background: #FFFFFF;') });
+    });
+
+    var digits = s.phone.replace(/\D/g, ''); var emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s.email.trim());
+    var age = s.dob ? Math.floor((Date.now() - new Date(s.dob).getTime()) / 31557600000) : null;
+    var can = step === 'phone' ? digits.length >= 8 : step === 'otp' ? s.otp.replace(/\D/g, '').length === 4 : step === 'details' ? (emailOk && !!s.dob) : step === 'name' ? true : step === 'interests' ? s.interests.length > 0 : q.key ? !!val : false;
+    var nm = s.name.trim();
+    var hour = new Date().getHours();
+    var hello = ar ? (hour < 12 ? AR.greet[0] : AR.greet[1]) : (hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening');
+    var picked = INTERESTS.filter((i) => s.interests.indexOf(i.id) !== -1);
+    if (s.company === 'family' && !picked.some((i) => i.id === 'kids')) picked = [INTERESTS[4]].concat(picked);
+    var offerSrc = (picked.length ? picked : [INTERESTS[0], INTERESTS[1]]).slice(0, 3);
+    var from = COUNTRIES.find((c) => c.id === s.from);
+    var visit = s.status === 'visit';
+    var heroLine = { solo: 'Ground floor · near Entrance 2', friends: 'Food court is 60 m away', family: 'Baby care room 25 m · kids play area 80 m', work: 'Quiet café with Wi-Fi, 40 m' }[s.company] || 'Ground floor · near Entrance 2';
+    var moveLine = { car: 'Parking P2 is closest', taxi: 'Taxi drop-off at Entrance 2', foot: 'Walk in through Entrance 1' }[s.move];
+    
+    var stayTitle = { day: 'Picked for today', weekend: 'For your weekend', week: 'For your week here' }[s.stay] || 'Picked for you';
+    var alertLine = { store: 'Pops up at the store door', mall: 'Alerts across the mall', off: 'Alerts off' }[s.alerts] || '';
+    var setup = [];
+    setup.push({ text: visit ? (from ? 'Visiting from ' + from.short : 'Visiting') : 'Lives in ' + country.city });
+    if (s.stay) setup.push({ text: Q.stay.opts.find((o) => o.id === s.stay).label });
+    if (s.company) setup.push({ text: Q.company.opts.find((o) => o.id === s.company).label });
+    if (s.move) setup.push({ text: Q.move.opts.find((o) => o.id === s.move).label });
+    if (s.stepFree) setup.push({ text: 'Step-free' });
+    setup.push({ text: ar ? 'العربية' : 'English' });
+    var myCats = s.interests.map((i) => CAT_FOR_INTEREST[i]).filter((c) => c);
+    var srcOffers = STORE_OFFERS;
+    var storeList = srcOffers.filter((o) => s.mallCat === 'All' || CAT_GROUP[o.cat] === s.mallCat).map((o) => Object.assign({}, o, { match: myCats.indexOf(o.cat) !== -1 }));
+    storeList.sort((a, b) => (b.match ? 1 : 0) - (a.match ? 1 : 0));
+    var matchCount = storeList.filter((o) => o.match).length;
+    storeList = storeList.map((o) => ({ open: () => this.setState({ view: 'store', sel: o.store, walkStep: 0, codeShown: false }), logo: LOGOS[o.store.toLowerCase()] || '', hasLogo: !!LOGOS[o.store.toLowerCase()], noLogo: !LOGOS[o.store.toLowerCase()], store: o.store, deal: o.deal, what: o.what, ini: o.ini, where: o.where, match: o.match, cat: o.cat,
+      badgeStyle: 'width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: Outfit, sans-serif; font-weight: 800; font-size: 14px; flex-shrink: 0; letter-spacing: -0.02em; background: ' + o.bg + '; color: ' + o.fg }));
+    var offerNames = STORE_OFFERS.map((o) => o.store.toLowerCase());
+    var qq = (s.q || '').trim().toLowerCase();
+    var dir = DIRECTORY.filter((r) => (s.floor === 'All' || r[1] === s.floor) && (!qq || r[0].toLowerCase().indexOf(qq) !== -1));
+    var floorsShown = ['G', 'L1', 'L2'].filter((fl) => s.floor === 'All' || s.floor === fl);
+    var dirGroups = floorsShown.map((fl) => {
+      var rows = dir.filter((r) => r[1] === fl).map((r) => {
+        var words = r[0].replace(/[^A-Za-z0-9 ]/g, ' ').split(' ').filter((w) => w);
+        var ini = (words.length > 1 ? words[0][0] + words[1][0] : (words[0] || '?').slice(0, 2)).toUpperCase();
+        return { walk: () => this.setState({ sel: r[0], view: offerNames.indexOf(r[0].toLowerCase()) !== -1 ? 'store' : 'walk', walkStep: 0, walkMode: 'live', codeShown: false }), logo: LOGOS[r[0].toLowerCase()] || '', hasLogo: !!LOGOS[r[0].toLowerCase()], noLogo: !LOGOS[r[0].toLowerCase()], name: r[0], ini: ini, offer: offerNames.indexOf(r[0].toLowerCase()) !== -1 };
+      });
+      return { label: fl + ' · ' + FLOOR_NAMES[fl], count: rows.length + ' stores', rows: rows, has: rows.length > 0 };
+    }).filter((g) => g.has);
+    var plist = PLACES[s.country] || PLACES.bh;
+    var featIdx = FEATURED[s.country] || 0;
+    var feat = plist[featIdx];
+    var openMallNamed = (n) => () => this.setState({ view: 'mall', mallName: n, mallTab: 'offers', mallCat: 'All' });
+    var placeCatsAll = ['All', 'Malls', 'Heritage', 'Festivals'].filter((c) => c === 'All' || plist.some((p) => p[2] === c));
+    var places = plist.filter((p) => s.placeCat === 'All' || p[2] === s.placeCat).map((p) => ({ mlogo: MALL_LOGOS[p[0]] || '', hasMLogo: !!MALL_LOGOS[p[0]], name: p[0], sub: p[4] ? p[4] + ' · ' + p[1].split(' · ')[0] : p[1], cls: p[3] !== null && p[3] !== undefined ? 'yw-bh-' + p[3] : '',
+      ini: p[3] !== null && p[3] !== undefined ? '' : (p[2] === 'Malls' ? 'MALL' : p[2] === 'Festivals' ? 'LIVE' : 'OLD'),
+      thumb: 'width: 52px; height: 52px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: DM Mono, monospace; font-size: 10px; letter-spacing: 0.08em; ' + (p[3] !== null && p[3] !== undefined ? '' : 'background: ' + th.soft + '; color: ' + A + ';'),
+      open: p[2] === 'Malls' ? openMallNamed(p[0]) : (() => {}) }));
+    var myCats2 = s.interests.map((i) => CAT_FOR_INTEREST[i]).filter((c) => c);
+    var fy = STORE_OFFERS.filter((o) => myCats2.indexOf(o.cat) !== -1);
+    if (fy.length < 3) fy = fy.concat(STORE_OFFERS.filter((o) => fy.indexOf(o) === -1)).slice(0, 5); else fy = fy.slice(0, 6);
+    var so = STORE_OFFERS.find((o) => o.store === s.sel) || (s.sel ? (function () { var r = DIRECTORY.concat(MAP_EXTRA).find((x) => x[0] === s.sel); return r ? { store: r[0], deal: '', what: '', where: FLOOR_NAMES[r[1]] + ' · ' + (60 + r[0].length * 7 % 120) + ' m', cat: '', ini: r[0].slice(0, 2).toUpperCase(), bg: '#F3F4F2', fg: '#3E4C47' } : null; })() : null);
+    var lvl = so ? so.where.split(' · ')[0] : 'Level 1';
+    var walkDist = so ? parseInt(so.where.split(' · ')[1]) || 120 : 120;
+    var walkSteps = [
+      "You're on Level 1, by the atrium",
+      lvl === 'Level 1' ? 'Walk along the Level 1 gallery' : (s.stepFree ? 'Take the lift ' + (lvl === 'Ground floor' ? 'down to Ground' : 'up to Level 2') : 'Take the escalator ' + (lvl === 'Ground floor' ? 'down to Ground' : 'up to Level 2')),
+      so && /el&n/i.test(so.store) ? 'Head to the pink kiosk in the middle of the atrium' : 'Keep going past the fountain',
+      (so ? so.store : 'The store') + (so && /el&n/i.test(so.store) ? ' is right in front of you' : ' is 20 m ahead on your left')
+    ];
+    var walkPos = [[0, 0], [0, -70], [60, -110], [110, -150]];
+    var lvlKey = { 'Ground floor': 'G', 'Level 1': 'L1', 'Level 2': 'L2' }[lvl] || 'G';
+    var nearPool = DIRECTORY.filter((r) => r[1] === (s.walkStep >= 2 ? lvlKey : 'L1') && (!so || r[0] !== so.store)).map((r) => r[0]);
+    var liveNear = [0, 1, 2].map((k) => nearPool[(k * 7 + s.walkStep * 3 + (so ? so.store.length : 0)) % Math.max(1, nearPool.length)] || 'Store');
+    var cur = CUR[s.country] || 'BD';
+    var sub = { BD: 24, KD: 20, OMR: 25, SAR: 240, AED: 240, QAR: 240 }[cur];
+    var pct = so ? (so.deal.indexOf('%') !== -1 ? parseInt(so.deal) : so.deal.indexOf('2 for 1') !== -1 ? 50 : 10) : 10;
+    var disc = Math.round(sub * pct) / 100;
+    var earn = Math.round((sub - disc) * ({ BD: 10, KD: 10, OMR: 10, SAR: 1, AED: 1, QAR: 1 }[cur]));
+    var mapAll = DIRECTORY.concat(MAP_EXTRA);
+    var mq = (s.mapQ || '').trim().toLowerCase();
+    var offerByName = {}; STORE_OFFERS.forEach((o) => { offerByName[o.store.toLowerCase()] = o; });
+    var catOf = (n) => MAP_CATS.find((c) => c[0].test(n));
+    var mfl = mapAll.filter((r) => r[1] === s.mapFloor).sort((a, b) => a[0].localeCompare(b[0]));
+    var mkBox = (r) => { var c = catOf(r[0]), off = offerByName[r[0].toLowerCase()], hit = !mq || r[0].toLowerCase().indexOf(mq) !== -1, sel = s.mapSel === r[0];
+      return { name: r[0], pick: () => this.setState({ mapSel: r[0] }),
+        style: 'position: relative; height: 46px; padding: 4px 6px; border-radius: 8px; border: ' + (sel ? '2px solid ' + A : off ? '1.5px solid #FF5B3A' : '1px solid rgba(16,32,28,0.06)') + '; background: ' + (off ? '#FFF1EC' : c[2]) + '; color: ' + (off ? '#C2381A' : c[3]) + '; font-family: Outfit, sans-serif; font-size: 10px; font-weight: 600; line-height: 1.15; text-align: left; overflow: hidden; cursor: pointer; transition: opacity 0.2s, transform 0.2s; opacity: ' + (hit ? '1' : '0.18') + (sel ? '; transform: scale(1.04); box-shadow: 0 4px 12px rgba(16,32,28,0.18)' : ''),
+        offer: !!off }; };
+    var hsh = (t) => { var x = 0; for (var i = 0; i < t.length; i++) x = (x * 31 + t.charCodeAt(i)) % 9973; return x; };
+    var SAMPLE_DEALS = [['10% off', 'Selected items'], ['15% off', 'New season'], ['2 for 1', 'Selected items'], ['Free gift', 'With any purchase'], ['20% off', 'This week only'], ['Double points', 'On everything']];
+    var dealFor = (n) => { var o = offerByName[n.toLowerCase()]; if (o) return { deal: o.deal, what: o.what, real: true }; var k = hsh(n); return k % 4 === 0 ? { deal: SAMPLE_DEALS[k % 6][0], what: SAMPLE_DEALS[k % 6][1], real: false } : null; };
+    var isAnchor = (n) => /carrefour|centrepoint|brand for less|debenhams/i.test(n);
+    var kiosk = mfl.filter((r) => /el&n/i.test(r[0]));
+    var sideStores = mfl.filter((r) => !/el&n/i.test(r[0]));
+    var half = Math.ceil(sideStores.length / 2);
+    var place = (list, x, w) => { var y = 40; return list.map((r) => { var hh = isAnchor(r[0]) ? 118 : 40 + (r[0].length > 15 ? 12 : 0) + (hsh(r[0]) % 3) * 6; var u = { r: r, x: x, y: y, w: w, h: hh }; y += hh + 4; return u; }); };
+    var leftU = place(sideStores.slice(0, half), 8, 104), rightU = place(sideStores.slice(half), 242, 104);
+    var planH = Math.max(leftU.length ? leftU[leftU.length - 1].y + leftU[leftU.length - 1].h : 200, rightU.length ? rightU[rightU.length - 1].y + rightU[rightU.length - 1].h : 200) + 40;
+    var mkUnit = (u) => { var n = u.r[0], c = catOf(n), d = dealFor(n), hit = !mq || n.toLowerCase().indexOf(mq) !== -1, sel = s.mapSel === n;
+      return { name: n, pick: () => this.setState({ mapSel: n }), offer: !!d, badge: d ? d.deal : '',
+        style: 'position: absolute; left: ' + u.x + 'px; top: ' + u.y + 'px; width: ' + u.w + 'px; height: ' + u.h + 'px; box-sizing: border-box; padding: 5px 6px; border-radius: ' + (isAnchor(n) ? '10px' : '4px') + '; border: ' + (sel ? '2px solid ' + A : d ? '1.5px solid #FF5B3A' : '1px solid rgba(16,32,28,0.10)') + '; background: ' + (d ? '#FFF1EC' : c[2]) + '; color: ' + (d ? '#B23014' : c[3]) + '; font-family: Outfit, sans-serif; font-size: ' + (isAnchor(n) ? '13px' : '9.5px') + '; font-weight: ' + (isAnchor(n) ? '800' : '600') + '; line-height: 1.15; text-align: ' + (u.x < 120 ? 'left' : 'right') + '; overflow: hidden; cursor: pointer; transition: opacity 0.2s, box-shadow 0.2s; opacity: ' + (hit ? '1' : '0.15') + (sel ? '; box-shadow: 0 6px 16px rgba(16,32,28,0.25); z-index: 2' : ''),
+        badgeStyle: 'position: absolute; ' + (u.x < 120 ? 'right' : 'left') + ': 3px; bottom: 3px; height: 15px; padding: 0 5px; border-radius: 8px; background: #FF5B3A; color: #FFFFFF; font-size: 8.5px; font-weight: 800; display: flex; align-items: center; white-space: nowrap' }; };
+    var mapSelRow = mapAll.find((r) => r[0] === s.mapSel);
+    var mapSelOffer = mapSelRow ? offerByName[mapSelRow[0].toLowerCase()] : null;
+    var mapSelDealAny = null;
+    var fyMalls = plist.filter((p) => p[2] === 'Malls').map((p) => p[0]);
+    if (!fyMalls.length) fyMalls = [country.mall];
+    var ph = PHOTOS[s.country] || [];
+    var slides = ph.map((n, i) => ({ cls: 'yw-bh-' + n, style: ph.length === 1 ? 'position: absolute; inset: 0; animation: ywKen 10s ease-in-out infinite alternate' : 'position: absolute; inset: 0; opacity: 0; animation: ywSlide ' + (ph.length * 3) + 's linear ' + (i * 3) + 's infinite' }));
+    var afterCountry = s.country && ['status', 'city', 'from', 'company', 'stay', 'interests', 'move', 'alerts', 'points', 'phone', 'otp', 'details'].indexOf(step) !== -1;
+    var lands = {}; ['bh', 'sa', 'ae', 'qa', 'kw', 'om'].forEach((k) => { lands['land_' + k] = s.country === k; });
+    var themeName = s.country ? country.short + ' · ' + th.name + ' theme' : '';
+    var buildLines = [
+      'Indoor maps for ' + (s.city || country.name),
+      'Places near you in ' + country.short,
+      'Offers for ' + (picked.length ? picked.map((i) => i.label.toLowerCase()).join(', ') : 'you'),
+      'Your GCC wallet'
+    ].map((t, i) => ({ text: t, style: 'margin: 0; display: flex; align-items: center; gap: 10px; animation: ywRise 0.4s ease-out ' + (0.2 + i * 0.35) + 's both', dot: 'width: 8px; height: 8px; border-radius: 50%; background: ' + A }));
+    var vals = Object.assign({
+      hasHeader: !!afterCountry, hasPhotos: ph.length > 0, slides: slides, countryName: country.name, headerSub: s.city || '',
+      headerStyle: 'position: relative; overflow: hidden; margin: 4px 22px 0; height: ' + (ph.length ? 150 : 64) + 'px; border-radius: 18px; flex-shrink: 0; background: ' + A,
+      reviewMode: this.props.reviewMode ?? true,
+      devSkip: () => {
+        var d = { lang: 'en', country: 'bh', status: 'visit', city: (CITIES[s.country] || CITIES.bh)[0], from: s.country === 'sa' ? 'bh' : 'sa', company: 'solo', stay: 'weekend', move: 'car', alerts: 'store', points: 'auto' };
+        var o = {};
+        if (q.key && !s[q.key] && d[q.key]) o[q.key] = d[q.key];
+        if (step === 'interests' && !s.interests.length) o.interests = ['fashion', 'food'];
+        if (step === 'phone' && s.phone.replace(/\D/g, '').length < 8) o.phone = '3600 0000';
+        if (step === 'otp') o.otp = '1234';
+        if (step === 'details') { if (!emailOk) o.email = 'demo@yourway.gcc'; if (!s.dob) o.dob = '1999-01-01'; }
+        var ns = Object.assign({}, s, o), no = this.order(ns), ni = no.indexOf(step);
+        if (ni === no.length - 1) o.step = 'building'; else o.step = no[ni + 1];
+        this.setState(o);
+        if (o.step === 'building') { clearTimeout(this.t2); this.t2 = setTimeout(() => this.setState({ step: 'home' }), 2200); }
+      },
+      isMall: step === 'home' && s.view === 'mall', isHomeMain: step === 'home' && s.view !== 'mall',
+      openMall: () => this.setState({ view: 'mall' }), closeMall: () => this.setState({ view: 'home' }),
+      mallTabs: [['everyday', 'Everyday'], ['ramadan', 'Ramadan']].map((t) => ({ label: t[1], on: s.mallTab === t[0], pick: () => this.setState({ mallTab: t[0], mallCat: 'All' }),
+        style: 'flex: 1; height: 38px; border-radius: 10px; border: none; font-family: Outfit, sans-serif; font-size: 14px; cursor: pointer; ' + (s.mallTab === t[0] ? 'background: #FFFFFF; color: #10201C; font-weight: 700; box-shadow: 0 1px 4px rgba(16,32,28,0.12);' : 'background: transparent; color: #5C6661;') })),
+      mallCats: STORE_CATS.map((c) => ({ label: c, on: s.mallCat === c, pick: () => this.setState({ mallCat: c }),
+        style: 'flex: 1; height: 36px; padding: 0 6px; border-radius: 18px; font-family: Outfit, sans-serif; font-size: 13px; white-space: nowrap; cursor: pointer; ' + (s.mallCat === c ? 'border: none; background: ' + A + '; color: #FFFFFF; font-weight: 600;' : 'border: 1px solid #E7E9E6; background: #FFFFFF; color: #10201C;') })),
+      storeOffers: storeList,
+      storeCount: storeList.length + (storeList.length === 1 ? ' offer' : ' offers') + (matchCount ? ' · ' + matchCount + ' match you' : ''),
+      noStoreOffers: storeList.length === 0,
+      emptyLine: 'No ' + s.mallCat.toLowerCase() + ' offers in ' + country.mall + ' right now.',
+      mallHead: 'position: relative; overflow: hidden; height: 132px; flex-shrink: 0; color: #FFFFFF; background: ' + A,
+      mallTabs2: [['offers', 'Offers'], ['stores', 'All stores']].map((t) => ({ label: t[1], on: s.mallTab === t[0], pick: () => this.setState({ mallTab: t[0] }),
+        style: 'flex: 1; height: 38px; border-radius: 10px; border: none; font-family: Outfit, sans-serif; font-size: 14px; cursor: pointer; ' + (s.mallTab === t[0] ? 'background: #FFFFFF; color: #10201C; font-weight: 700; box-shadow: 0 1px 4px rgba(16,32,28,0.12);' : 'background: transparent; color: #5C6661;') })),
+      isOffersTab: s.mallTab !== 'stores', isStoresTab: s.mallTab === 'stores',
+      floors: [['All', 'All floors'], ['G', 'G'], ['L1', 'L1'], ['L2', 'L2']].map((x) => ({ label: x[1], on: s.floor === x[0], pick: () => this.setState({ floor: x[0] }),
+        style: 'height: 34px; padding: 0 14px; border-radius: 17px; font-family: Outfit, sans-serif; font-size: 13px; flex-shrink: 0; cursor: pointer; ' + (s.floor === x[0] ? 'border: none; background: ' + A + '; color: #FFFFFF; font-weight: 600;' : 'border: 1px solid #E7E9E6; background: #FFFFFF; color: #10201C;') })),
+      q: s.q || '', setQ: (e) => this.setState({ q: e.target.value }),
+      dirGroups: dirGroups, dirEmpty: dirGroups.length === 0, dirTotal: dir.length + ' stores',
+      featured: plist.filter((p) => p[3] !== null && p[3] !== undefined).concat(plist.filter((p) => (p[3] === null || p[3] === undefined) && p[2] === 'Malls')).slice(0, 6).map((p) => ({ name: p[0], area: p[1].split(' · ')[0],
+        tag: p[4] || '', hasTag: !!p[4], cls: p[3] !== null && p[3] !== undefined ? 'yw-bh-' + p[3] : '', cta: p[2] === 'Malls' ? 'Explore mall →' : p[2] === 'Festivals' ? 'See event →' : 'See place →', open: p[2] === 'Malls' ? openMallNamed(p[0]) : (() => {}),
+        style: 'position: relative; overflow: hidden; flex: 0 0 300px; height: 190px; padding: 0; border: none; border-radius: 20px; cursor: pointer; font-family: inherit; scroll-snap-align: start; box-shadow: 0 8px 20px rgba(16,32,28,0.14); background: ' + A })),
+      accent: A, guideLabel: country.short + ' guide',
+      featName: feat[0], featArea: feat[1].split(' · ')[0],
+      featClass: 'yw-bh-' + (feat[3] !== null && feat[3] !== undefined ? feat[3] : (ph[0] || 0)),
+      featStyle: 'position: relative; overflow: hidden; display: block; width: calc(100% - 36px); margin: 12px 18px 0; height: 200px; padding: 0; border: none; border-radius: 20px; cursor: pointer; font-family: inherit; box-shadow: 0 10px 24px rgba(16,32,28,0.16); background: ' + A,
+      openFeatured: openMallNamed(feat[0]),
+      forYouMall: 'Offers across ' + fyMalls.length + ' malls',
+      forYou: fy.map((o, i) => ({ mallOf: fyMalls[i % fyMalls.length], deal: o.deal, store: o.store, title: o.what, why: myCats2.indexOf(o.cat) !== -1 ? 'Matches your ' + (CAT_GROUP[o.cat] || o.cat).toLowerCase() + ' interest' : 'Popular now', logo: LOGOS[o.store.toLowerCase()] || '', hasLogo: !!LOGOS[o.store.toLowerCase()], noLogo: !LOGOS[o.store.toLowerCase()], ini: o.ini,
+        tint: o.bg, badgeStyle: 'width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex-shrink: 0; background: #FFFFFF; color: ' + o.fg, open: () => this.setState({ view: 'store', sel: o.store, walkStep: 0, codeShown: false, mallName: fyMalls[i % fyMalls.length] }) })),
+      placeCats: placeCatsAll.map((c) => ({ label: c, on: s.placeCat === c, pick: () => this.setState({ placeCat: c }),
+        style: 'height: 34px; padding: 0 14px; border-radius: 17px; font-family: inherit; font-size: 13px; flex-shrink: 0; cursor: pointer; ' + (s.placeCat === c ? 'border: none; background: #10201C; color: #FFFFFF; font-weight: 600;' : 'border: 1px solid #E7E9E6; background: #FFFFFF; color: #10201C;') })),
+      places: places,
+      isStore: step === 'home' && s.view === 'store', isWalk: step === 'home' && s.view === 'walk', isArrive: step === 'home' && s.view === 'arrive', isPay: step === 'home' && s.view === 'pay', isPaid: step === 'home' && s.view === 'paid',
+      arriveLabel: so && so.deal ? 'Your offer is ready' : 'No offer here today · you can still pay and earn points', selName: so ? so.store : '', selDeal: so ? so.deal : '', selWhat: so ? so.what : '', selWhere: so ? so.where : '', selCat: so ? so.cat : '',
+      selLogo: so ? (LOGOS[so.store.toLowerCase()] || '') : '', selHasLogo: !!(so && LOGOS[so.store.toLowerCase()]), selNoLogo: !(so && LOGOS[so.store.toLowerCase()]), selIni: so ? so.ini : '',
+      selBadge: so ? 'width: 72px; height: 72px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; background: ' + so.bg + '; color: ' + so.fg : '',
+      toMall: () => this.setState({ view: 'mall' }), toStore: () => this.setState({ view: 'store' }),
+      startWalk: () => this.setState({ view: 'walk', walkStep: 0, walkMode: 'live' }),
+      walkSteps: walkSteps.map((t, i) => ({ text: t, n: String(i + 1), style: 'display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid #F0F2F0; transition: opacity 0.3s; opacity: ' + (i < s.walkStep ? '0.45' : '1'),
+        dot: 'width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; ' + (i === s.walkStep ? 'background: ' + A + '; color: #FFFFFF;' : i < s.walkStep ? 'background: #E7E9E6; color: #5C6661;' : 'background: #FFFFFF; border: 1.5px solid #D9DEDA; color: #5C6661;') })),
+      walkNow: walkSteps[Math.min(s.walkStep, walkSteps.length - 1)],
+      walkLive: (s.walkMode || 'live') === 'live', walkMap: s.walkMode === 'map',
+      toggleWalkMode: () => this.setState({ walkMode: (s.walkMode || 'live') === 'live' ? 'map' : 'live' }), walkModeBtn: (s.walkMode || 'live') === 'live' ? 'Map view' : 'Live view',
+      livePhoto: so && /el&n/i.test(so.store) ? 'yw-cc-in3' : s.walkStep === 0 ? 'yw-cc-in3' : (lvl === 'Ground floor' ? 'yw-cc-in1' : 'yw-cc-in2'),
+      livePath: so && /el&n/i.test(so.store) ? ['M195 600 C175 520 120 470 95 420', 'M195 600 C160 520 110 480 80 430', 'M195 600 C200 520 205 470 205 420', 'M195 600 C200 540 205 500 205 470'][Math.min(s.walkStep, 3)] : ['M195 600 C195 470 195 400 195 330', 'M195 600 C195 470 205 400 230 330', 'M195 600 C195 480 160 420 110 380', 'M195 600 C195 470 250 420 300 380'][Math.min(s.walkStep, 3)],
+      liveArrow: ['M12 19V5M6 11l6-6 6 6', lvl === 'Level 1' ? 'M12 19V5M6 11l6-6 6 6' : lvl === 'Ground floor' ? 'M17 7L7 17M15 17H7V9' : 'M7 17L17 7M9 7h8v8', 'M12 19V5M6 11l6-6 6 6', 'M19 12H5M11 6l-6 6 6 6'][Math.min(s.walkStep, 3)],
+      liveFloor: s.walkStep >= 2 ? lvl.replace('Ground floor', 'Ground') : 'Level 1',
+      liveFloors: [['G', 'Ground'], ['1', 'Level 1'], ['2', 'Level 2']].map((x) => { var cf = s.walkStep >= 2 ? lvl : 'Level 1'; var on = (x[1] === 'Ground' && cf === 'Ground floor') || x[1] === cf; return { label: x[0], style: 'width: 26px; height: 26px; border-radius: 13px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; ' + (on ? 'background: #FFFFFF; color: #10201C;' : 'background: rgba(255,255,255,0.15); color: #FFFFFF;') }; }),
+      liveSub: s.walkStep >= walkSteps.length - 1 ? 'Look for the sign on your left' : (so ? so.store : 'The store') + ' is ' + Math.max(10, Math.round(walkDist * (1 - s.walkStep / walkSteps.length))) + ' m ahead',
+      liveTags: liveNear.map((n, i) => { var elnT = so && /el&n/i.test(so.store) && s.walkStep >= 2; var pos = elnT && i === 0 ? [140, 300] : [[22, 250], [228, 205], [30, 360], [240, 330]][(i + s.walkStep) % 4]; var target = i === 0 && (s.walkStep >= walkSteps.length - 1 || elnT);
+        return { name: target ? (so ? so.store : n) : n, sub: target ? 'Your store · 20 m' : (20 + (i + 1) * 15) + ' m · ' + (i % 2 ? 'right' : 'left'),
+          style: 'position: absolute; left: ' + pos[0] + 'px; top: ' + pos[1] + 'px; display: flex; align-items: center; gap: 8px; padding: 8px 11px; border-radius: 12px; box-shadow: 0 6px 16px rgba(0,0,0,0.25); transition: all 0.5s ease; animation: ywRise 0.4s ease-out both; ' + (target ? 'background: #10201C; color: #FFFFFF;' : 'background: rgba(255,255,255,0.94); color: #10201C;'),
+          dot: 'width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; background: ' + (target ? '#FF5B3A' : A) }; }),
+      walkMins: Math.max(1, Math.round(walkDist * (1 - s.walkStep / walkSteps.length) / 70)) + ' min',
+      routeLine: (s.stepFree ? 'Step-free route · ' : '') + 'following your live location',
+      walkMeta: walkDist + ' m · ' + Math.max(1, Math.round(walkDist / 70)) + ' min' + (s.stepFree ? ' · step-free' : ''),
+      walkLeft: Math.max(10, Math.round(walkDist * (1 - s.walkStep / walkSteps.length))) + ' m left',
+      walkBar: 'display: block; height: 100%; border-radius: 3px; background: ' + A + '; transition: width 0.4s; width: ' + Math.round((s.walkStep + 1) / walkSteps.length * 100) + '%',
+      walkDot: 'transition: all 0.6s ease; transform: translate(' + walkPos[Math.min(s.walkStep, walkPos.length - 1)][0] + 'px, ' + walkPos[Math.min(s.walkStep, walkPos.length - 1)][1] + 'px)',
+      walkBtn: s.walkStep >= walkSteps.length - 1 ? "I'm at the store" : 'Next step',
+      walkNext: () => { if (s.walkStep >= walkSteps.length - 1) this.setState({ view: 'arrive', codeShown: false }); else this.setState({ walkStep: s.walkStep + 1 }); },
+      accentFill: A, accentSoft: th.soft,
+      showCode: () => this.setState({ codeShown: true }), codeShown: s.codeShown, codeHidden: !s.codeShown,
+      offerCode: so ? 'YW-' + so.ini.replace(/[^A-Z]/gi, '').toUpperCase().slice(0, 3) + '-' + (1000 + so.store.length * 137 % 9000) : '',
+      toPay: () => this.setState({ view: 'pay' }),
+      cur: cur, subtotal: cur + ' ' + sub.toFixed(cur === 'KD' || cur === 'BD' || cur === 'OMR' ? 3 : 2), discountLine: '− ' + cur + ' ' + disc.toFixed(cur === 'KD' || cur === 'BD' || cur === 'OMR' ? 3 : 2), totalLine: cur + ' ' + (sub - disc).toFixed(cur === 'KD' || cur === 'BD' || cur === 'OMR' ? 3 : 2),
+      earnLine: '+' + earn + ' points',
+      doPay: () => this.setState({ view: 'paid', balance: s.balance + earn, earned: earn, history: [{ store: so ? so.store : '', sub: 'Today · ' + (s.mallName || country.mall) + ' · ' + cur + ' ' + (sub - disc).toFixed(cur === 'KD' || cur === 'BD' || cur === 'OMR' ? 3 : 2), pts: '+' + earn }].concat(s.history) }),
+      balanceLine: s.balance + ' pts', paidEarned: '+' + s.earned + ' points added', paidSub: 'Usable in all six GCC countries',
+      backHome: () => this.setState({ view: 'home' }),
+      tabExplore: (s.tab || 'explore') === 'explore', tabMap: s.tab === 'map', tabOffers: s.tab === 'offers', tabWallet: s.tab === 'wallet', tabProfile: s.tab === 'profile',
+      mapPins: plist.slice(0, 7).map((p, i) => { var pos = [[40, 60], [210, 40], [60, 200], [230, 150], [150, 100], [280, 250], [30, 130]][i]; return { name: p[0], open: p[2] === 'Malls' ? openMallNamed(p[0]) : (() => {}),
+        style: 'position: absolute; left: ' + pos[0] + 'px; top: ' + pos[1] + 'px; display: flex; align-items: center; gap: 5px; border: none; background: transparent; padding: 0; font-family: inherit; color: #10201C; cursor: pointer',
+        dot: 'width: 14px; height: 14px; border-radius: 50%; border: 3px solid #FFFFFF; box-shadow: 0 1px 4px rgba(0,0,0,0.25); background: ' + (p[2] === 'Malls' ? A : p[2] === 'Festivals' ? '#FF5B3A' : '#F5B32E') }; }),
+      walletFlags: COUNTRIES.map((c) => ({ code: c.code, style: 'height: 26px; padding: 0 8px; border-radius: 13px; display: inline-flex; align-items: center; font-family: DM Mono, monospace; font-size: 11px; ' + (c.id === s.country ? 'background: #FFFFFF; color: #10201C; font-weight: 600;' : 'background: rgba(255,255,255,0.14); color: #FFFFFF;') })),
+      earnRule: '10 pts per ' + ({ BD: 'BD 1', KD: 'KD 1', OMR: 'OMR 1', SAR: 'SAR 10', AED: 'AED 10', QAR: 'QAR 10' }[cur]),
+      history: s.history, noHistory: s.history.length === 0,
+      initials: (nm ? nm[0] : 'Y').toUpperCase(), profName: nm || 'Guest',
+      profContact: (s.phone ? (DIAL[s.country] || '+973') + ' ' + s.phone : '') + (s.email ? ' · ' + s.email : ''),
+      profRows: [['Country', country.name + (s.city ? ' · ' + s.city : '')], ['Status', s.status === 'live' ? 'Lives here' : 'Visiting'], ['Language', ar ? 'العربية' : 'English'], ['With', s.company ? Q.company.opts.find((o) => o.id === s.company).label : '—'], ['Interests', s.interests.length ? INTERESTS.filter((i) => s.interests.indexOf(i.id) !== -1).map((i) => i.label).join(', ') : '—'], ['Getting around', s.move ? Q.move.opts.find((o) => o.id === s.move).label : '—']].map((r) => ({ k: r[0], v: r[1] })),
+      mapIndoor: (s.mapMode || 'indoor') === 'indoor', mapAround: s.mapMode === 'around',
+      mapModes: [['indoor', 'City Centre map'], ['around', 'Around ' + (s.city || country.city)]].map((m) => ({ label: m[1], pick: () => this.setState({ mapMode: m[0] }),
+        style: 'flex: 1; height: 38px; border-radius: 10px; border: none; font-family: Outfit, sans-serif; font-size: 13px; cursor: pointer; ' + ((s.mapMode || 'indoor') === m[0] ? 'background: #FFFFFF; color: #10201C; font-weight: 700; box-shadow: 0 1px 4px rgba(16,32,28,0.12);' : 'background: transparent; color: #5C6661;') })),
+      mapFloors: [['G', 'Ground'], ['L1', 'Level 1'], ['L2', 'Level 2']].map((x) => ({ label: x[1], pick: () => this.setState({ mapFloor: x[0], mapSel: null }),
+        style: 'flex: 1; height: 36px; border-radius: 18px; font-family: Outfit, sans-serif; font-size: 13px; cursor: pointer; ' + (s.mapFloor === x[0] ? 'border: none; background: ' + A + '; color: #FFFFFF; font-weight: 700;' : 'border: 1px solid #E7E9E6; background: #FFFFFF; color: #10201C;') })),
+      mapQ: s.mapQ || '', setMapQ: (e) => this.setState({ mapQ: e.target.value, mapSel: null }),
+      mapUnits: leftU.concat(rightU).map(mkUnit),
+      planStyle: 'position: relative; height: ' + planH + 'px; border-radius: 26px; background: #ECEEEA; border: 1px solid #DDE1DC; overflow: hidden',
+      corridorStyle: 'position: absolute; left: 116px; top: 0; width: 122px; height: ' + planH + 'px; background: repeating-linear-gradient(90deg, #FFFFFF 0 20px, #FAFAF8 20px 40px)',
+      fountainTop: Math.round(planH * 0.28) + 'px', liftTop: Math.round(planH * 0.62) + 'px',
+      fountainStyle: 'position: absolute; left: 137px; top: ' + Math.round(planH * 0.28) + 'px; width: 80px; height: 80px; border-radius: 50%; background: radial-gradient(circle, #CFEAF2 0 45%, #E6F3F6 46% 100%); border: 1px solid #BFDDE6; display: flex; align-items: center; justify-content: center; font-family: DM Mono, monospace; font-size: 8.5px; color: #3F6C78',
+      liftStyle: 'position: absolute; left: 157px; top: ' + Math.round(planH * 0.62) + 'px; width: 40px; height: 40px; border-radius: 6px; background: #10201C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: DM Mono, monospace; font-size: 8px',
+      escLStyle: 'position: absolute; left: 128px; top: ' + (Math.round(planH * 0.62) - 6) + 'px; width: 22px; height: 52px; border-radius: 4px; background: repeating-linear-gradient(0deg, #C9CFCB 0 3px, #E3E7E4 3px 7px)',
+      escRStyle: 'position: absolute; left: 204px; top: ' + (Math.round(planH * 0.62) - 6) + 'px; width: 22px; height: 52px; border-radius: 4px; background: repeating-linear-gradient(0deg, #C9CFCB 0 3px, #E3E7E4 3px 7px)',
+      hasKiosk: kiosk.length > 0, kioskSel: () => this.setState({ mapSel: 'EL&N London' }),
+      kioskStyle: 'position: absolute; left: 141px; top: ' + (Math.round(planH * 0.28) + 92) + 'px; width: 72px; height: 44px; border-radius: 22px; background: #F7C9D2; border: ' + (s.mapSel === 'EL&N London' ? '2px solid ' + A : '1.5px solid #FF5B3A') + '; color: #8A2E45; font-family: Outfit, sans-serif; font-size: 10px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(255,91,58,0.25)',
+      hereShow: s.mapFloor === 'L1', hereStyle: 'position: absolute; left: 168px; top: 70px; width: 18px; height: 18px; border-radius: 50%; background: #2F6BFF; border: 3px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 0 0 8px rgba(47,107,255,0.18)',
+      mapOffersCount: leftU.concat(rightU).filter((u) => dealFor(u.r[0])).length + kiosk.length,
+      mapCount: mfl.length + ' stores · ' + (leftU.concat(rightU).filter((u) => dealFor(u.r[0])).length + kiosk.length) + ' with offers on ' + FLOOR_NAMES[s.mapFloor] + (mq ? ' · matches highlighted' : ''),
+      mapLegend: MAP_CATS.map((c) => ({ label: c[1], style: 'display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: #5C6661; white-space: nowrap', dot: 'width: 10px; height: 10px; border-radius: 3px; background: ' + c[2] + '; border: 1px solid ' + c[3] + '33' })),
+      hasMapSel: !!mapSelRow, mapSelName: mapSelRow ? mapSelRow[0] : '', mapSelFloor: mapSelRow ? FLOOR_NAMES[mapSelRow[1]] + ' · ' + catOf(mapSelRow[0])[1] : '',
+      mapSelHasOffer: !!(mapSelRow && dealFor(mapSelRow[0])), mapSelDeal: mapSelRow && dealFor(mapSelRow[0]) ? dealFor(mapSelRow[0]).deal + ' · ' + dealFor(mapSelRow[0]).what : '',
+      mapSelLogo: mapSelRow ? (LOGOS[mapSelRow[0].toLowerCase()] || '') : '', mapSelHasLogo: !!(mapSelRow && LOGOS[mapSelRow[0].toLowerCase()]),
+      closeMapSel: () => this.setState({ mapSel: null }),
+      mapWalk: () => this.setState({ sel: s.mapSel, mallName: 'City Centre Bahrain', view: mapSelOffer ? 'store' : 'walk', walkStep: 0, codeShown: false, mapSel: null }),
+      ccLogo: MALL_LOGOS['City Centre Bahrain'],
+      isSplash: step === 'splash', isPartEnd: step === 'partEnd', partSummary: [s.lang === 'ar' ? 'العربية' : 'English', nm || 'No name', country.name, s.phone ? (DIAL[s.country] || '+973') + ' ' + s.phone : '', s.email, age !== null ? age + ' years old' : '', s.status === 'live' ? 'Lives in ' + (s.city || country.short) : 'Visiting ' + (s.city || country.short), s.from ? (s.from === 'out' ? 'From outside the GCC' : 'From ' + (COUNTRIES.find((c) => c.id === s.from) || {}).name) : '', s.company ? (Q.company.opts.find((o) => o.id === s.company) || {}).label : '', s.stay ? (Q.stay.opts.find((o) => o.id === s.stay) || {}).label : '', picked.length ? 'Likes ' + picked.map((i) => i.label.toLowerCase()).join(', ') : '', s.move ? (Q.move.opts.find((o) => o.id === s.move) || {}).label : '', s.stepFree ? 'Step-free routes' : '', s.alerts ? 'Offers: ' + (Q.alerts.opts.find((o) => o.id === s.alerts) || {}).label : '', s.points ? 'Points: ' + (s.points === 'auto' ? 'use at checkout' : 'save for later') : ''].filter((t) => t).map((t) => ({ text: t })), isQuestion: idx !== -1, isBuilding: step === 'building', isHome: step === 'home',
+      skip: () => { clearTimeout(this.t1); go('lang'); },
+      back: () => { if (idx > 0) go(order[idx - 1]); },
+      backOpacity: idx > 0 ? '1' : '0.3',
+      stepLabel: (idx + 1) + ' / ' + order.length,
+      barStyle: 'display: block; height: 100%; border-radius: 2px; transition: width 0.35s ease, background 0.35s; width: ' + Math.round(((idx + 1) / order.length) * 100) + '%; background: ' + A,
+      hasTheme: false,
+      themeStrip: 'margin: 0 22px; padding: 7px 12px; border-radius: 10px; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: ' + A + '; background: ' + th.soft,
+      themeDot: 'width: 8px; height: 8px; border-radius: 50%; background: ' + A,
+      themeStripText: themeName,
+      qAnim: 'animation: ywIn 0.35s ease-out both',
+      qKicker: q.kicker || '', qTitle: title || '', qHint: step === 'otp' ? ('Sent to ' + (DIAL[s.country] || '+973') + ' ' + s.phone) : (hint || ''),
+      isPhone: step === 'phone', isOtp: step === 'otp', isDetails: step === 'details',
+      dial: DIAL[s.country] || '+973',
+      dialFlagText: country.code,
+      phone: s.phone, setPhone: (e) => this.setState({ phone: e.target.value.replace(/[^\d ]/g, '').slice(0, 12) }),
+      otp: s.otp, setOtp: (e) => this.setState({ otp: e.target.value.replace(/\D/g, '').slice(0, 4) }),
+      otpBoxes: [0, 1, 2, 3].map((i) => { var ch = s.otp.charAt(i); return { ch: ch || '', style: 'flex: 1; height: 62px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: DM Mono, monospace; font-size: 26px; font-weight: 500; ' + (ch ? 'border: 1.5px solid ' + A + '; background: ' + th.soft + ';' : (i === s.otp.length ? 'border: 1.5px solid #10201C;' : 'border: 1.5px solid #E7E9E6;')) }; }),
+      otpSentTo: 'Sent to ' + (DIAL[s.country] || '+973') + ' ' + s.phone + '. For this demo, type any 4 digits.',
+      resend: () => this.setState({ otp: '' }),
+      email: s.email, setEmail: (e) => this.setState({ email: e.target.value }),
+      emailNote: s.email && !emailOk ? 'Check the email address' : '',
+      dob: s.dob, setDob: (e) => this.setState({ dob: e.target.value }),
+      ageNote: age !== null && age < 18 ? 'You can use the app. The wallet needs you to be 18 or older.' : '',
+      genders: [['m', 'Male'], ['f', 'Female'], ['x', 'Prefer not to say']].map((g) => ({ label: g[1], on: s.gender === g[0], pick: () => this.setState({ gender: g[0] }), style: 'height: 42px; padding: 0 14px; border-radius: 21px; font-family: Outfit, sans-serif; font-size: 14px; cursor: pointer; ' + (s.gender === g[0] ? 'border: 1.5px solid ' + A + '; background: ' + th.soft + '; color: #10201C; font-weight: 600;' : 'border: 1.5px solid #E7E9E6; background: #FFFFFF; color: #10201C;') })),
+      nat: s.nat, setNat: (e) => this.setState({ nat: e.target.value }),
+      isCards: q.type === 'cards', isName: step === 'name', isList: q.type === 'list', isGrid: q.type === 'grid', isMove: step === 'move',
+      opts: optVals,
+      name: s.name, setName: (e) => this.setState({ name: e.target.value }),
+      stepFree: s.stepFree, toggleStepFree: () => this.setState({ stepFree: !s.stepFree }),
+      switchTrack: 'width: 44px; height: 26px; border-radius: 13px; padding: 3px; box-sizing: border-box; display: flex; transition: background 0.2s; ' + (s.stepFree ? 'background: ' + A + '; justify-content: flex-end;' : 'background: #D9DEDA; justify-content: flex-start;'),
+      switchKnob: 'width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.2)',
+      cantContinue: !can,
+      ctaLabel: step === 'phone' ? 'Send code' : step === 'otp' ? 'Verify' : step === 'details' ? 'Finish' : step === 'name' && !nm ? 'Skip for now' : step === 'points' ? 'Finish' : 'Continue',
+      ctaStyle: 'width: 100%; height: 56px; border-radius: 16px; border: none; font-family: Outfit, sans-serif; font-weight: 600; font-size: 17px; transition: background 0.25s; ' + (can ? 'background: ' + A + '; color: #FFFFFF; cursor: pointer; box-shadow: 0 8px 20px rgba(16,32,28,0.16);' : 'background: #EEF0EE; color: #8A938F;'),
+      next: () => {
+        if (!can) return;
+        if (idx === order.length - 1) { go('building'); clearTimeout(this.t2); this.t2 = setTimeout(() => this.setState({ step: 'home' }), 2400); return; }
+        if (step === 'points') { go('building'); clearTimeout(this.t2); this.t2 = setTimeout(() => this.setState({ step: 'home' }), 2200); }
+        else go(order[idx + 1]);
+      },
+      spinStyle: 'width: 44px; height: 44px; border-radius: 50%; border: 3px solid ' + th.soft + '; border-top-color: ' + A + '; animation: ywSpin 0.9s linear infinite',
+      nameComma: nm ? ', ' + nm : '',
+      buildLines: buildLines,
+      dir: ar ? 'rtl' : 'ltr', langCode: ar ? 'ar' : 'en',
+      homeFont: ar ? "'IBM Plex Sans Arabic', 'Outfit', sans-serif" : "'Outfit', sans-serif",
+      greeting: hello + (nm ? (ar ? '، ' : ', ') + nm : ''),
+      city: s.city && !ar ? s.city : (ar ? country.cityAr : country.city),
+      cityTag: 'display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 10px; border-radius: 13px; font-size: 12px; font-weight: 600; color: ' + A + '; background: ' + th.soft,
+      homeTitle: ar ? (visit ? AR.explore + country.ar : country.cityAr + ' الخاصة بك') : (visit ? 'Explore ' + country.short : 'Your ' + (s.country === 'bh' ? 'Bahrain' : (s.city || country.city))),
+      hasWelcome: false,
+      welcomeLine: from ? 'Welcome from ' + from.name + '. Your points and wallet work here too.' : 'Welcome to the Gulf. One wallet for all six countries.',
+      heroWash: 'position: absolute; inset: 0; background: linear-gradient(100deg, ' + A + 'F2 0%, ' + A + 'C7 50%, ' + A + '33 100%)',
+      heroStyle: 'position: relative; overflow: hidden; margin: 12px 18px 0; padding: 16px; min-height: 160px; box-sizing: border-box; border-radius: 18px; color: #FFFFFF; background: ' + A + '; box-shadow: 0 10px 24px rgba(16,32,28,0.14)',
+      landPos: 'display: none',
+      landW: 150, landH: 100,
+      tInside: ar ? AR.inside : "You're inside",
+      tOpenMap: ar ? AR.openMap : 'Open indoor map →',
+      tStepFree: ar ? AR.stepFree : 'Step-free',
+      heroBtn: 'height: 36px; padding: 0 14px; border-radius: 10px; border: none; background: #FFFFFF; color: ' + A + '; font-family: inherit; font-weight: 700; font-size: 13px; cursor: pointer',
+      mallPhoto: (function () { var mp = plist.find((p) => p[0] === (s.mallName || country.mall)); return mp && mp[3] !== null && mp[3] !== undefined ? 'yw-bh-' + mp[3] : (ph.length ? 'yw-bh-' + ph[0] : ''); })(),
+      mall: s.mallName || country.mall, mallLogo: MALL_LOGOS[s.mallName || country.mall] || '', hasMallLogo: !!MALL_LOGOS[s.mallName || country.mall],
+      heroLine: heroLine,
+      offersTitle: ar ? (visit ? AR.offersVisit : AR.offersLive) : (visit ? stayTitle : 'Weekend deals near home'),
+      alertLine: alertLine,
+      offers: offerSrc.map((i) => ({ badge: i.badge, title: i.title, sub: i.store + ' · ' + i.dist, tag: i.tag,
+        badgeStyle: 'width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-family: Outfit, sans-serif; font-weight: 700; font-size: 13px; flex-shrink: 0; background: ' + i.bg + '; color: ' + i.fg })),
+      tSetup: ar ? AR.setup : 'Your setup', tEdit: ar ? AR.edit : 'Edit', tAcross: ar ? AR.across : 'Your way across the Gulf',
+      setup: setup,
+      pointsMode: s.points === 'save' ? 'saving' : 'auto-use',
+      chips: [country].concat(COUNTRIES.filter((c) => c.id !== country.id)).map((c) => {
+        var on = c.id === country.id, tA = THEMES[c.id].accent;
+        return { short: ar ? c.ar : c.short, on: on, pick: () => this.setState({ country: c.id }),
+          dot: 'width: 8px; height: 8px; border-radius: 50%; background: ' + (on ? '#FFFFFF' : tA),
+          style: 'height: 36px; padding: 0 13px; border-radius: 18px; font-family: inherit; font-size: 13px; white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; ' + (on ? 'border: none; background: ' + tA + '; color: #FFFFFF; font-weight: 600;' : 'border: 1px solid #E7E9E6; background: #FFFFFF; color: #10201C;') };
+      }),
+      nav: ['Explore', 'Map', 'Offers', 'Wallet', 'Profile'].map((l, i) => ({ label: ar ? AR.nav[i] : l, icon: NAVICONS[i], click: () => this.setState({ tab: ['explore', 'map', 'offers', 'wallet', 'profile'][i], view: 'home' }),
+        style: 'border: none; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-family: inherit; font-size: 11px; padding: 0; cursor: pointer; ' + (['explore', 'map', 'offers', 'wallet', 'profile'][i] === (s.tab || 'explore') ? 'color: ' + A + '; font-weight: 700;' : 'color: #7A847F;'),
+        pill: 'width: 44px; height: 28px; border-radius: 14px; display: flex; align-items: center; justify-content: center; ' + (['explore', 'map', 'offers', 'wallet', 'profile'][i] === (s.tab || 'explore') ? 'background: ' + th.soft + ';' : '') })),
+      restart: () => { this.setState(this.fresh()); this.startSplash(); }
+    }, lands);
+    return vals;
+  }
+}
+
+
+;(function () {
+  var p = new URLSearchParams(location.search);
+  var props = {"reviewMode": true};
+  if (p.has('review')) props.reviewMode = p.get('review') !== '0';
+  window.__dcMount(Component, props);
+  function fit() {
+    var f = document.getElementById('frame'), small = window.innerWidth <= 500;
+    var s = small ? Math.min(window.innerWidth / 390, window.innerHeight / 844) : Math.min((window.innerHeight - 40) / 844, (window.innerWidth - 40) / 390, 1);
+    f.style.transform = 'scale(' + s + ')';
+  }
+  fit(); window.addEventListener('resize', fit);
+})();
+</script>
+</body>
+</html>
