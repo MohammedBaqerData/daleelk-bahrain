@@ -307,6 +307,7 @@ body{background:#ECEEEB;overflow:hidden}
 
 <sc-if value="{{ tabMap }}" hint-placeholder-val="{{ false }}">
 <div class="yw-scroll" style="position: absolute; top: 60px; left: 0; right: 0; bottom: 80px; overflow-y: auto; scrollbar-width: none; padding-bottom: 18px">
+<sc-if value="{{ mapFromMall }}" hint-placeholder-val="{{ false }}"><div style="padding: 12px 18px 0"><button onClick="{{ mapBack }}" style="height: 40px; padding: 0 14px 0 8px; border-radius: 20px; border: 1px solid #E7E9E6; background: #FFFFFF; color: #10201C; display: inline-flex; align-items: center; gap: 6px; font-family: Outfit, sans-serif; font-weight: 600; font-size: 14px; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>{{ mapBackLabel }}</button></div></sc-if>
 <div style="padding: 14px 18px 0"><div style="display: flex; gap: 4px; padding: 4px; border-radius: 13px; background: #F1F3F1"><sc-for list="{{ mapModes }}" as="m" hint-placeholder-count="2"><button onClick="{{ m.pick }}" style="{{ m.style }}">{{ m.label }}</button></sc-for></div></div>
 <sc-if value="{{ mapIndoor }}" hint-placeholder-val="{{ true }}">
 <div style="padding: 14px 18px 0; display: flex; align-items: center; gap: 12px"><img src="{{ ccLogo }}" alt="City Centre logo" style="width: 46px; height: 46px; border-radius: 12px; object-fit: cover; box-shadow: 0 0 0 1px #EEF0EE"><div><p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: {{ accent }}">Indoor map</p><h1 style="margin: 2px 0 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em">City Centre Bahrain</h1></div></div>
@@ -987,7 +988,9 @@ class Component extends DCLogic {
       infoStores: (DIRECTORY.length + MAP_EXTRA.length) + ' stores', infoOffers: STORE_OFFERS.length + ' offers',
       infoMaps: 'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + encodeURIComponent((s.mallName || country.mall) + ', ' + country.name),
       infoToOffers: () => this.setState({ view: 'mall', mallTab: 'offers' }),
-      infoToMap: () => this.setState({ view: 'home', tab: 'map', mapMode: 'indoor', mapFloor: 'G', mapSel: null }),
+      infoToMap: () => this.setState({ view: 'home', tab: 'map', mapMode: 'indoor', mapFloor: 'G', mapSel: null, mapFromMall: true }),
+      mapFromMall: !!s.mapFromMall, mapBackLabel: 'Back to ' + (s.mallName || country.mall),
+      mapBack: () => this.setState({ view: 'mall', tab: 'explore', mapFromMall: false }),
       infoClose: () => this.setState({ view: 'home' }),
       openMall: () => this.setState({ view: 'mall' }), closeMall: () => this.setState({ view: 'home' }),
       mallTabs: [['everyday', 'Everyday'], ['ramadan', 'Ramadan']].map((t) => ({ label: t[1], on: s.mallTab === t[0], pick: () => this.setState({ mallTab: t[0], mallCat: 'All' }),
@@ -1170,7 +1173,7 @@ class Component extends DCLogic {
           dot: 'width: 8px; height: 8px; border-radius: 50%; background: ' + (on ? '#FFFFFF' : tA),
           style: 'height: 36px; padding: 0 13px; border-radius: 18px; font-family: inherit; font-size: 13px; white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; ' + (on ? 'border: none; background: ' + tA + '; color: #FFFFFF; font-weight: 600;' : 'border: 1px solid #E7E9E6; background: #FFFFFF; color: #10201C;') };
       }),
-      nav: ['Explore', 'Map', 'Offers', 'Wallet', 'Profile'].map((l, i) => ({ label: ar ? AR.nav[i] : l, icon: NAVICONS[i], click: () => this.setState({ tab: ['explore', 'map', 'offers', 'wallet', 'profile'][i], view: 'home' }),
+      nav: ['Explore', 'Map', 'Offers', 'Wallet', 'Profile'].map((l, i) => ({ label: ar ? AR.nav[i] : l, icon: NAVICONS[i], click: () => this.setState({ tab: ['explore', 'map', 'offers', 'wallet', 'profile'][i], view: 'home', mapFromMall: false }),
         style: 'border: none; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-family: inherit; font-size: 11px; padding: 0; cursor: pointer; ' + (['explore', 'map', 'offers', 'wallet', 'profile'][i] === (s.tab || 'explore') ? 'color: ' + A + '; font-weight: 700;' : 'color: #7A847F;'),
         pill: 'width: 44px; height: 28px; border-radius: 14px; display: flex; align-items: center; justify-content: center; ' + (['explore', 'map', 'offers', 'wallet', 'profile'][i] === (s.tab || 'explore') ? 'background: ' + th.soft + ';' : '') })),
       restart: () => { this.setState(this.fresh()); this.startSplash(); }
