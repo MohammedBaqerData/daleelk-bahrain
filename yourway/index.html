@@ -400,6 +400,29 @@ body{background:#ECEEEB;overflow:hidden}
 </div>
 </sc-if>
 
+<sc-if value="{{ isMallInfo }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 7; background: rgba(16,32,28,0.42); display: flex; align-items: flex-end; animation: ywFade 0.25s ease-out both">
+<button onClick="{{ infoClose }}" aria-label="Close" style="position: absolute; inset: 0; border: none; background: transparent; padding: 0; cursor: default"></button>
+<div style="position: relative; width: 100%; padding: 10px 18px 26px; box-sizing: border-box; border-radius: 26px 26px 0 0; background: #FFFFFF; animation: ywRise 0.35s cubic-bezier(0.2,0.8,0.2,1) both">
+<span style="display: block; width: 40px; height: 4px; border-radius: 2px; background: #E1E4E0; margin: 0 auto 12px"></span>
+<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: {{ accent }}">Getting there</p>
+<h2 style="margin: 4px 0 12px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em">Plan your visit</h2>
+<div style="position: relative; height: 150px; border-radius: 18px; overflow: hidden"><span class="{{ mallPhoto }}" style="position: absolute; inset: 0"></span><span style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,32,28,0) 40%, rgba(16,32,28,0.75) 100%)"></span>
+<div style="position: absolute; left: 14px; right: 14px; bottom: 12px; color: #FFFFFF; display: flex; align-items: center; gap: 10px"><sc-if value="{{ hasMallLogo }}" hint-placeholder-val="{{ false }}"><img src="{{ mallLogo }}" alt="" style="width: 38px; height: 38px; border-radius: 10px; object-fit: cover; background: #FFFFFF; flex-shrink: 0"></sc-if><span><span style="display: block; font-size: 19px; font-weight: 800; letter-spacing: -0.02em">{{ mall }}</span><span style="display: block; font-size: 12px; opacity: 0.9">{{ infoSub }}</span></span></div></div>
+<div style="margin-top: 12px; display: flex; gap: 8px">
+<span style="flex: 1; padding: 10px 12px; border-radius: 14px; background: #F3F4F2"><span style="display: block; font-size: 17px; font-weight: 800">3</span><span style="display: block; font-size: 12px; color: #5C6661">floors</span></span>
+<span style="flex: 1; padding: 10px 12px; border-radius: 14px; background: #F3F4F2"><span style="display: block; font-size: 17px; font-weight: 800">{{ infoStores }}</span><span style="display: block; font-size: 12px; color: #5C6661">in the directory</span></span>
+<span style="flex: 1; padding: 10px 12px; border-radius: 14px; background: #FFF1EC"><span style="display: block; font-size: 17px; font-weight: 800; color: #FF5B3A">{{ infoOffers }}</span><span style="display: block; font-size: 12px; color: #C2381A">live now</span></span>
+</div>
+<button onClick="{{ infoToOffers }}" style="margin-top: 14px; width: 100%; height: 54px; border-radius: 16px; border: none; background: {{ accentFill }}; color: #FFFFFF; font-family: Outfit, sans-serif; font-weight: 800; font-size: 16px; cursor: pointer">See offers and stores</button>
+<div style="margin-top: 8px; display: flex; gap: 8px">
+<button onClick="{{ infoToMap }}" style="flex: 1; height: 50px; border-radius: 16px; border: 1.5px solid #10201C; background: #FFFFFF; color: #10201C; font-family: Outfit, sans-serif; font-weight: 700; font-size: 14px; cursor: pointer">Open indoor map</button>
+<a href="{{ infoMaps }}" target="_blank" rel="noopener" style="flex: 1; height: 50px; border-radius: 16px; border: 1.5px solid #E1E4E0; background: #FFFFFF; color: #10201C; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none">Walking directions ↗</a>
+</div>
+</div>
+</div>
+</sc-if>
+
 <sc-if value="{{ isMall }}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; z-index: 5; background: #FFFFFF; display: flex; flex-direction: column; animation: ywIn 0.3s ease-out both">
 <div style="{{ mallHead }}">
@@ -900,7 +923,7 @@ class Component extends DCLogic {
     var plist = PLACES[s.country] || PLACES.bh;
     var featIdx = FEATURED[s.country] || 0;
     var feat = plist[featIdx];
-    var openMallNamed = (n) => () => this.setState({ view: 'mall', mallName: n, mallTab: 'offers', mallCat: 'All' });
+    var openMallNamed = (n) => () => this.setState({ view: 'mallInfo', mallName: n, mallTab: 'offers', mallCat: 'All' });
     var placeCatsAll = ['All', 'Malls', 'Heritage', 'Festivals'].filter((c) => c === 'All' || plist.some((p) => p[2] === c));
     var places = plist.filter((p) => s.placeCat === 'All' || p[2] === s.placeCat).map((p) => ({ mlogo: MALL_LOGOS[p[0]] || '', hasMLogo: !!MALL_LOGOS[p[0]], name: p[0], sub: p[4] ? p[4] + ' · ' + p[1].split(' · ')[0] : p[1], cls: p[3] !== null && p[3] !== undefined ? 'yw-bh-' + p[3] : '',
       ini: p[3] !== null && p[3] !== undefined ? '' : (p[2] === 'Malls' ? 'MALL' : p[2] === 'Festivals' ? 'LIVE' : 'OLD'),
@@ -983,7 +1006,13 @@ class Component extends DCLogic {
         this.setState(o);
         if (o.step === 'building') { clearTimeout(this.t2); this.t2 = setTimeout(() => this.setState({ step: 'home' }), 2200); }
       },
-      isMall: step === 'home' && s.view === 'mall', isHomeMain: step === 'home' && s.view !== 'mall',
+      isMall: step === 'home' && s.view === 'mall', isHomeMain: step === 'home' && s.view !== 'mall', isMallInfo: step === 'home' && s.view === 'mallInfo',
+      infoSub: (function () { var mp = plist.find((p) => p[0] === (s.mallName || country.mall)); return mp ? mp[1] : ''; })(),
+      infoStores: (DIRECTORY.length + MAP_EXTRA.length) + ' stores', infoOffers: STORE_OFFERS.length + ' offers',
+      infoMaps: 'https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=' + encodeURIComponent((s.mallName || country.mall) + ', ' + country.name),
+      infoToOffers: () => this.setState({ view: 'mall', mallTab: 'offers' }),
+      infoToMap: () => this.setState({ view: 'home', tab: 'map', mapMode: 'indoor', mapFloor: 'G', mapSel: null }),
+      infoClose: () => this.setState({ view: 'home' }),
       openMall: () => this.setState({ view: 'mall' }), closeMall: () => this.setState({ view: 'home' }),
       mallTabs: [['everyday', 'Everyday'], ['ramadan', 'Ramadan']].map((t) => ({ label: t[1], on: s.mallTab === t[0], pick: () => this.setState({ mallTab: t[0], mallCat: 'All' }),
         style: 'flex: 1; height: 38px; border-radius: 10px; border: none; font-family: Outfit, sans-serif; font-size: 14px; cursor: pointer; ' + (s.mallTab === t[0] ? 'background: #FFFFFF; color: #10201C; font-weight: 700; box-shadow: 0 1px 4px rgba(16,32,28,0.12);' : 'background: transparent; color: #5C6661;') })),
