@@ -387,7 +387,7 @@ body{background:#ECEEEB;overflow:hidden}
 <p style="margin: 4px 0 0; font-size: 13px; color: #5C6661">Spend points to cut a bill or unlock a deal.</p>
 <sc-for list="{{ ptDeals }}" as="d" hint-placeholder-count="4"><div style="margin-top: 10px; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; border: 1px solid #E7E9E6; background: #FFFFFF">
 <sc-if value="{{ d.hasLogo }}" hint-placeholder-val="{{ true }}"><img src="{{ d.logo }}" alt="" style="width: 44px; height: 44px; border-radius: 11px; object-fit: cover; box-shadow: 0 0 0 1px #EEF0EE; flex-shrink: 0"></sc-if>
-<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 12px; color: #5C6661">{{ d.store }}</span><span style="display: block; font-size: 15px; font-weight: 700">{{ d.what }}</span><span style="display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 8px; background: #FFF4DC; color: #7A5A12; font-size: 12px; font-weight: 700">{{ d.cost }}</span></span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 12px; color: #5C6661">{{ d.store }}</span><span style="display: block; font-size: 15px; font-weight: 700">{{ d.what }}</span><button onClick="{{ d.openPlace }}" style="margin: 3px 0 0; padding: 0; border: none; background: transparent; display: flex; align-items: center; gap: 4px; font-family: inherit; font-size: 12px; font-weight: 600; color: {{ accent }}; cursor: pointer; text-align: left"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>{{ d.place }}</button><span style="display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 8px; background: #FFF4DC; color: #7A5A12; font-size: 12px; font-weight: 700">{{ d.cost }}</span></span>
 <sc-if value="{{ d.canUnlock }}" hint-placeholder-val="{{ true }}"><button onClick="{{ d.unlock }}" style="height: 38px; padding: 0 14px; border-radius: 12px; border: none; background: {{ accentFill }}; color: #FFFFFF; font-family: Outfit, sans-serif; font-weight: 700; font-size: 13px; cursor: pointer; flex-shrink: 0">Unlock</button></sc-if>
 <sc-if value="{{ d.locked }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #8A938F; text-align: right; flex-shrink: 0; max-width: 78px">{{ d.need }}</span></sc-if>
 <sc-if value="{{ d.done }}" hint-placeholder-val="{{ false }}"><span style="text-align: right; flex-shrink: 0"><span style="display: block; font-size: 12px; font-weight: 700; color: {{ accent }}">Unlocked ✓</span><span style="display: block; font-family: 'DM Mono', monospace; font-size: 11px; color: #10201C">{{ d.code }}</span></span></sc-if>
@@ -1105,12 +1105,19 @@ class Component extends DCLogic {
       closeApplePay: () => this.setState({ apStage: '' }),
       confirmApplePay: () => { this.setState({ apStage: 'done' }); setTimeout(() => { if (this.state.apStage === 'done') this.payNow(); }, 1100); },
       toWallet: () => this.setState({ view: 'home', tab: 'wallet' }),
-      ptDeals: [['EL&N London', 'Free hot drink', 250], ['H&M', cur + ' 5 off your bill', 500], ['Starbucks', 'Free pastry', 200], ['Nike', '15% off one item', 400]].map((d) => {
-        var got = (s.unlocked || []).indexOf(d[0]) !== -1, can = !got && s.balance >= d[2];
-        return { store: d[0], what: d[1], cost: d[2] + ' pts', logo: LOGOS[d[0].toLowerCase()] || '', hasLogo: !!LOGOS[d[0].toLowerCase()],
+      ptDeals: (({
+        bh: [['EL&N London', 'Free hot drink', 250, 'City Centre Bahrain'], ['H&M', cur + ' 5 off your bill', 500, 'The Avenues Bahrain'], ['Starbucks', 'Free pastry', 200, 'Seef Mall'], ['Nike', '15% off one item', 400, 'Marassi Galleria']],
+        sa: [['Starbucks', 'Free coffee', 200, 'Al Rashid Mall'], ['Zara', cur + ' 50 off your bill', 500, 'Mall of Dhahran'], ['Nike', '15% off one item', 400, 'Al Rashid Mall'], ['Virgin Megastore', cur + ' 30 off games', 350, 'Mall of Dhahran']],
+        ae: [['EL&N London', 'Free dessert', 300, 'The Dubai Mall'], ['Adidas', '20% off one item', 450, 'Mall of the Emirates'], ['Starbucks', 'Free coffee', 200, 'The Dubai Mall'], ['Virgin Megastore', cur + ' 40 off games', 400, 'Mall of the Emirates']],
+        qa: [['Starbucks', 'Free coffee', 200, 'Doha Festival City'], ['H&M', cur + ' 50 off your bill', 500, 'Doha Festival City'], ['Mango', '15% off one item', 350, 'Place Vendôme'], ['Puma', cur + ' 40 off trainers', 450, 'Place Vendôme']],
+        kw: [['Starbucks', 'Free coffee', 200, 'The Avenues'], ['Zara', cur + ' 4 off your bill', 450, 'The Avenues'], ['Nike', '15% off one item', 400, '360 Mall'], ['H&M', cur + ' 3 off your bill', 350, '360 Mall']],
+        om: [['Starbucks', 'Free coffee', 200, 'Mall of Muscat'], ['H&M', cur + ' 4 off your bill', 450, 'Muscat Grand Mall'], ['Adidas', '15% off one item', 400, 'Mall of Muscat'], ['Mango', cur + ' 3 off your bill', 350, 'Muscat Grand Mall']]
+      })[s.country] || []).map((d) => {
+        var got = (s.unlocked || []).indexOf(d[0] + '|' + d[3]) !== -1, can = !got && s.balance >= d[2];
+        return { store: d[0], what: d[1], cost: d[2] + ' pts', place: d[3], openPlace: openMallNamed(d[3]), logo: LOGOS[d[0].toLowerCase()] || '', hasLogo: !!LOGOS[d[0].toLowerCase()],
           canUnlock: can, locked: !got && !can, need: (d[2] - s.balance) + ' pts more', done: got,
           code: 'YW-' + d[0].replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase() + '-' + (d[2] * 7 + 1000),
-          unlock: () => this.setState({ balance: s.balance - d[2], unlocked: (s.unlocked || []).concat([d[0]]), history: [{ store: d[0], sub: 'Today · ' + d[1], pts: '−' + d[2] }].concat(s.history) }) };
+          unlock: () => this.setState({ balance: s.balance - d[2], unlocked: (s.unlocked || []).concat([d[0] + '|' + d[3]]), history: [{ store: d[0], sub: 'Today · ' + d[1] + ' · ' + d[3], pts: '−' + d[2] }].concat(s.history) }) };
       }),
       qrCells: (function (code) { var cells = [], h = 0; for (var i = 0; i < code.length; i++) h = (h * 31 + code.charCodeAt(i)) >>> 0;
         function rnd() { h ^= h << 13; h >>>= 0; h ^= h >> 17; h ^= h << 5; h >>>= 0; return h / 4294967296; }
