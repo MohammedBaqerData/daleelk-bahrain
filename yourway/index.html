@@ -383,6 +383,16 @@ body{background:#ECEEEB;overflow:hidden}
 <div style="padding: 14px; border-radius: 16px; background: #FFF4DC"><p style="margin: 0; font-size: 12px; color: #7A5A12">Earn</p><p style="margin: 2px 0 0; font-size: 15px; font-weight: 700">{{ earnRule }}</p></div>
 <div style="padding: 14px; border-radius: 16px; background: #F3F4F2"><p style="margin: 0; font-size: 12px; color: #5C6661">Linked card</p><p style="margin: 2px 0 0; font-size: 15px; font-weight: 700">CrediMax •• 2026</p></div>
 </div>
+<div style="margin: 18px 18px 0"><div style="display: flex; align-items: baseline; justify-content: space-between"><h2 style="margin: 0; font-size: 18px; font-weight: 800">Deals for your points</h2><span style="font-size: 12px; color: #5C6661">{{ balanceLine }}</span></div>
+<p style="margin: 4px 0 0; font-size: 13px; color: #5C6661">Spend points to cut a bill or unlock a deal.</p>
+<sc-for list="{{ ptDeals }}" as="d" hint-placeholder-count="4"><div style="margin-top: 10px; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; border: 1px solid #E7E9E6; background: #FFFFFF">
+<sc-if value="{{ d.hasLogo }}" hint-placeholder-val="{{ true }}"><img src="{{ d.logo }}" alt="" style="width: 44px; height: 44px; border-radius: 11px; object-fit: cover; box-shadow: 0 0 0 1px #EEF0EE; flex-shrink: 0"></sc-if>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 12px; color: #5C6661">{{ d.store }}</span><span style="display: block; font-size: 15px; font-weight: 700">{{ d.what }}</span><span style="display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 8px; background: #FFF4DC; color: #7A5A12; font-size: 12px; font-weight: 700">{{ d.cost }}</span></span>
+<sc-if value="{{ d.canUnlock }}" hint-placeholder-val="{{ true }}"><button onClick="{{ d.unlock }}" style="height: 38px; padding: 0 14px; border-radius: 12px; border: none; background: {{ accentFill }}; color: #FFFFFF; font-family: Outfit, sans-serif; font-weight: 700; font-size: 13px; cursor: pointer; flex-shrink: 0">Unlock</button></sc-if>
+<sc-if value="{{ d.locked }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #8A938F; text-align: right; flex-shrink: 0; max-width: 78px">{{ d.need }}</span></sc-if>
+<sc-if value="{{ d.done }}" hint-placeholder-val="{{ false }}"><span style="text-align: right; flex-shrink: 0"><span style="display: block; font-size: 12px; font-weight: 700; color: {{ accent }}">Unlocked ✓</span><span style="display: block; font-family: 'DM Mono', monospace; font-size: 11px; color: #10201C">{{ d.code }}</span></span></sc-if>
+</div></sc-for>
+</div>
 <div style="margin: 18px 18px 0"><h2 style="margin: 0; font-size: 18px; font-weight: 800">Recent</h2>
 <sc-if value="{{ noHistory }}" hint-placeholder-val="{{ true }}"><p style="margin: 10px 0 0; font-size: 14px; color: #5C6661">No payments yet. Pay at a store with an offer to earn points.</p></sc-if>
 <sc-for list="{{ history }}" as="t" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #F0F2F0"><span style="flex: 1"><span style="display: block; font-size: 15px; font-weight: 700">{{ t.store }}</span><span style="display: block; font-size: 12px; color: #5C6661">{{ t.sub }}</span></span><span style="font-weight: 700; color: #7A5A12">{{ t.pts }}</span></div></sc-for>
@@ -1095,6 +1105,13 @@ class Component extends DCLogic {
       closeApplePay: () => this.setState({ apStage: '' }),
       confirmApplePay: () => { this.setState({ apStage: 'done' }); setTimeout(() => { if (this.state.apStage === 'done') this.payNow(); }, 1100); },
       toWallet: () => this.setState({ view: 'home', tab: 'wallet' }),
+      ptDeals: [['EL&N London', 'Free hot drink', 250], ['H&M', cur + ' 5 off your bill', 500], ['Starbucks', 'Free pastry', 200], ['Nike', '15% off one item', 400]].map((d) => {
+        var got = (s.unlocked || []).indexOf(d[0]) !== -1, can = !got && s.balance >= d[2];
+        return { store: d[0], what: d[1], cost: d[2] + ' pts', logo: LOGOS[d[0].toLowerCase()] || '', hasLogo: !!LOGOS[d[0].toLowerCase()],
+          canUnlock: can, locked: !got && !can, need: (d[2] - s.balance) + ' pts more', done: got,
+          code: 'YW-' + d[0].replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase() + '-' + (d[2] * 7 + 1000),
+          unlock: () => this.setState({ balance: s.balance - d[2], unlocked: (s.unlocked || []).concat([d[0]]), history: [{ store: d[0], sub: 'Today · ' + d[1], pts: '−' + d[2] }].concat(s.history) }) };
+      }),
       qrCells: (function (code) { var cells = [], h = 0; for (var i = 0; i < code.length; i++) h = (h * 31 + code.charCodeAt(i)) >>> 0;
         function rnd() { h ^= h << 13; h >>>= 0; h ^= h >> 17; h ^= h << 5; h >>>= 0; return h / 4294967296; }
         function finder(x0, y0) { for (var y = 0; y < 7; y++) for (var x = 0; x < 7; x++) { var edge = x === 0 || y === 0 || x === 6 || y === 6, core = x >= 2 && x <= 4 && y >= 2 && y <= 4; if (edge || core) cells.push({ x: x0 + x, y: y0 + y }); } }
