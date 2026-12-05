@@ -240,6 +240,7 @@ body{background:#ECEEEB;overflow:hidden}
 <span style="font-size: 13px; color: #5C6661">{{ greeting }}</span>
 </div>
 <h1 style="margin: 6px 0 0; font-weight: 800; font-size: 32px; letter-spacing: -0.035em; line-height: 1.05">{{ homeTitle }}</h1>
+<sc-if value="{{ isAE }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 12px; display: flex; gap: 6px"><sc-for list="{{ aeChips }}" as="e" hint-placeholder-count="3"><button onClick="{{ e.pick }}" aria-pressed="{{ e.on }}" style="{{ e.style }}">{{ e.label }}</button></sc-for></div></sc-if>
 </div>
 
 <div style="padding: 12px 18px 0">
@@ -772,6 +773,11 @@ var MAP_CATS = [
 ];
 var FLOOR_NAMES = { G: 'Ground floor', L1: 'Level 1', L2: 'Level 2' };
 var LOGOS = {"h&m": "assets/5015b7dae050e459cea041030f9e16bc.png", "montblanc": "assets/d4b8d2264f4d6acf8bdb039741a4860f.png", "virgin megastore": "assets/a30b6d9c3158a89e71f8d3815c83b496.png", "adidas": "assets/702e8357f7368a0d80752a988e006979.png", "zara": "assets/f99773ba6bbd16c93f980963fb6a81c5.png", "nike": "assets/93423915188917903e85d5e9e44ec5b7.png", "mango": "assets/5797e1f65f01538676928444aff4d933.png", "starbucks": "assets/e60ee603790bbb213b8f728d0f244852.png", "puma": "assets/4c9c79c0466e34f41a2fef591c574827.png", "el&n london": "assets/1dea170db11d01db8eba183965dc8db4.png"};
+var AE_CITY = {
+  'Dubai': { ar: 'دبي', mall: 'The Dubai Mall', places: [["The Dubai Mall", "Downtown Dubai · Shopping and dining", "Malls", null], ["Mall of the Emirates", "Al Barsha · Shopping and dining", "Malls", null], ["Burj Khalifa", "Downtown Dubai · Landmark", "Heritage", 8], ["Al Fahidi", "Bur Dubai · Heritage district", "Heritage", null], ["Dubai Creek", "Deira · Souqs and abras", "Heritage", null]] },
+  'Abu Dhabi': { ar: 'أبوظبي', mall: 'Yas Mall', places: [["Yas Mall", "Yas Island · Shopping and dining", "Malls", null], ["The Galleria Al Maryah Island", "Al Maryah Island · Shopping", "Malls", null], ["Sheikh Zayed Grand Mosque", "Abu Dhabi · Landmark", "Heritage", null], ["Louvre Abu Dhabi", "Saadiyat Island · Museum", "Heritage", null], ["Qasr Al Watan", "Al Ras Al Akhdar · Palace", "Heritage", null]] },
+  'Sharjah': { ar: 'الشارقة', mall: 'City Centre Sharjah', places: [["City Centre Sharjah", "Al Taawun · Shopping and dining", "Malls", null], ["Sahara Centre", "Al Nahda · Shopping and dining", "Malls", null], ["Heart of Sharjah", "Old town · Heritage", "Heritage", null], ["Al Qasba", "Al Khan · Canal walk", "Heritage", null], ["Al Noor Island", "Khalid Lagoon · Island park", "Heritage", null]] }
+};
 var PLACES = {"bh": [["Muharraq Nights", "Muharraq · Event happening now", "Festivals", 17, "Trending now"], ["City Centre Bahrain", "Seef District · Shopping and dining", "Malls", 13], ["The Avenues Bahrain", "Bahrain Bay · Waterfront shopping", "Malls", 12], ["Marassi Galleria", "Diyar Al Muharraq · Shopping and dining", "Malls", 14], ["Seef Mall", "Seef District · Shops and cafés", "Malls", 15], ["Bahrain Fort", "Qal’at al-Bahrain · UNESCO site", "Heritage", 2], ["Al Fateh Grand Mosque", "Juffair · Landmark", "Heritage", 1], ["Tree of Life", "Southern desert · Landmark", "Heritage", 3], ["Bait Siyadi", "Pearling Path · Muharraq", "Heritage", 18], ["Bab Al Bahrain", "Manama Souq · cafés and crafts", "Heritage", 16]], "sa": [["Al Rashid Mall", "Al Khobar · Shopping and dining", "Malls", null], ["Mall of Dhahran", "Dhahran · Shopping and dining", "Malls", null], ["Ithra", "Dhahran · Culture centre", "Heritage", null], ["Al Khobar Corniche", "Al Khobar · Waterfront walk", "Heritage", null]], "ae": [["Mall of the Emirates", "Al Barsha · Shopping and dining", "Malls", null], ["The Dubai Mall", "Downtown Dubai · Shopping", "Malls", null], ["Al Fahidi", "Bur Dubai · Heritage district", "Heritage", null], ["Dubai Creek", "Deira · Souqs and abras", "Heritage", null], ["Burj Khalifa", "Downtown Dubai · Landmark", "Heritage", 8]], "qa": [["Doha Festival City", "Doha · Shopping and dining", "Malls", null], ["Place Vendôme", "Lusail · Shopping", "Malls", null], ["Souq Waqif", "Doha · Heritage souq", "Heritage", null], ["Museum of Islamic Art", "Doha · Museum", "Heritage", null], ["Doha Corniche", "Doha · Waterfront", "Heritage", 9]], "kw": [["The Avenues", "Al Rai · Shopping and dining", "Malls", null], ["360 Mall", "Zahra · Shopping", "Malls", null], ["Souq Al Mubarakiya", "Kuwait City · Heritage souq", "Heritage", null], ["Kuwait Towers", "Kuwait City · Landmark", "Heritage", 10]], "om": [["Muscat Grand Mall", "Muscat · Shopping and dining", "Malls", null], ["Mall of Muscat", "Muscat · Shopping", "Malls", null], ["Muttrah Souq", "Muttrah · Heritage souq", "Heritage", null], ["Sultan Qaboos Grand Mosque", "Muscat · Landmark", "Heritage", 11]]};
 var MALL_LOGOS = { "City Centre Bahrain": "assets/25b649fc31d348e0e4b3e7239244c7e0.png", "Seef Mall": "assets/35858a6d0e0946c4a7e25fcb084d2e1c.png" };
 var FEATURED = { bh: 1 };
@@ -850,6 +856,8 @@ class Component extends DCLogic {
     var s = this.state, step = s.step, order = this.order(), idx = order.indexOf(step);
     var th = THEMES[s.country] || THEMES.none, A = th.accent;
     var country = COUNTRIES.find((c) => c.id === s.country) || COUNTRIES[0];
+    var aeCity = s.country === 'ae' ? (AE_CITY[s.city] ? s.city : 'Dubai') : '';
+    if (aeCity) country = Object.assign({}, country, { short: aeCity, city: aeCity, ar: AE_CITY[aeCity].ar, cityAr: AE_CITY[aeCity].ar, mall: AE_CITY[aeCity].mall });
     var ar = s.lang === 'ar';
     var q = Q[step] || {};
     var go = (st) => this.setState({ step: st });
@@ -939,7 +947,7 @@ class Component extends DCLogic {
       });
       return { label: fl + ' · ' + FLOOR_NAMES[fl], count: rows.length + ' stores', rows: rows, has: rows.length > 0 };
     }).filter((g) => g.has);
-    var plist = PLACES[s.country] || PLACES.bh;
+    var plist = aeCity ? AE_CITY[aeCity].places : (PLACES[s.country] || PLACES.bh);
     var featIdx = FEATURED[s.country] || 0;
     var feat = plist[featIdx];
     var openMallNamed = (n) => () => this.setState({ view: 'mall', mallName: n, mallTab: 'offers', mallCat: 'All' });
@@ -1108,7 +1116,9 @@ class Component extends DCLogic {
       ptDeals: (({
         bh: [['EL&N London', 'Free hot drink', 250, 'City Centre Bahrain'], ['H&M', cur + ' 5 off your bill', 500, 'The Avenues Bahrain'], ['Starbucks', 'Free pastry', 200, 'Seef Mall'], ['Nike', '15% off one item', 400, 'Marassi Galleria']],
         sa: [['Starbucks', 'Free coffee', 200, 'Al Rashid Mall'], ['Zara', cur + ' 50 off your bill', 500, 'Mall of Dhahran'], ['Nike', '15% off one item', 400, 'Al Rashid Mall'], ['Virgin Megastore', cur + ' 30 off games', 350, 'Mall of Dhahran']],
-        ae: [['EL&N London', 'Free dessert', 300, 'The Dubai Mall'], ['Adidas', '20% off one item', 450, 'Mall of the Emirates'], ['Starbucks', 'Free coffee', 200, 'The Dubai Mall'], ['Virgin Megastore', cur + ' 40 off games', 400, 'Mall of the Emirates']],
+        ae: ({ 'Dubai': [['EL&N London', 'Free dessert', 300, 'The Dubai Mall'], ['Adidas', '20% off one item', 450, 'Mall of the Emirates'], ['Starbucks', 'Free coffee', 200, 'The Dubai Mall'], ['Virgin Megastore', cur + ' 40 off games', 400, 'Mall of the Emirates']],
+          'Abu Dhabi': [['Starbucks', 'Free coffee', 200, 'Yas Mall'], ['Nike', '15% off one item', 400, 'Yas Mall'], ['Zara', cur + ' 50 off your bill', 500, 'The Galleria Al Maryah Island'], ['EL&N London', 'Free dessert', 300, 'The Galleria Al Maryah Island']],
+          'Sharjah': [['Starbucks', 'Free coffee', 200, 'City Centre Sharjah'], ['H&M', cur + ' 40 off your bill', 450, 'City Centre Sharjah'], ['Puma', '20% off trainers', 400, 'Sahara Centre'], ['Mango', '15% off one item', 350, 'Sahara Centre']] })[aeCity],
         qa: [['Starbucks', 'Free coffee', 200, 'Doha Festival City'], ['H&M', cur + ' 50 off your bill', 500, 'Doha Festival City'], ['Mango', '15% off one item', 350, 'Place Vendôme'], ['Puma', cur + ' 40 off trainers', 450, 'Place Vendôme']],
         kw: [['Starbucks', 'Free coffee', 200, 'The Avenues'], ['Zara', cur + ' 4 off your bill', 450, 'The Avenues'], ['Nike', '15% off one item', 400, '360 Mall'], ['H&M', cur + ' 3 off your bill', 350, '360 Mall']],
         om: [['Starbucks', 'Free coffee', 200, 'Mall of Muscat'], ['H&M', cur + ' 4 off your bill', 450, 'Muscat Grand Mall'], ['Adidas', '15% off one item', 400, 'Mall of Muscat'], ['Mango', cur + ' 3 off your bill', 350, 'Muscat Grand Mall']]
@@ -1216,6 +1226,9 @@ class Component extends DCLogic {
       greeting: hello + (nm ? (ar ? '، ' : ', ') + nm : ''),
       city: s.city && !ar ? s.city : (ar ? country.cityAr : country.city),
       cityTag: 'display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 10px; border-radius: 13px; font-size: 12px; font-weight: 600; color: ' + A + '; background: ' + th.soft,
+      isAE: !!aeCity,
+      aeChips: Object.keys(AE_CITY).map((c) => ({ label: c, on: c === aeCity, pick: () => this.setState({ city: c, mallName: '' }),
+        style: 'height: 36px; padding: 0 14px; border-radius: 18px; font-family: Outfit, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; ' + (c === aeCity ? 'border: none; background: ' + A + '; color: #FFFFFF' : 'border: 1px solid #E1E4E0; background: #FFFFFF; color: #10201C') })),
       homeTitle: ar ? (visit ? AR.explore + country.ar : country.cityAr + ' الخاصة بك') : (visit ? 'Explore ' + country.short : 'Your ' + (s.country === 'bh' ? 'Bahrain' : (s.city || country.city))),
       hasWelcome: false,
       welcomeLine: from ? 'Welcome from ' + from.name + '. Your points and wallet work here too.' : 'Welcome to the Gulf. One wallet for all six countries.',
