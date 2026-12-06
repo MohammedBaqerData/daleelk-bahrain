@@ -3,33 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Your Way GCC · Watch it in action</title>
+<title>Your Way GCC · See it in action</title>
+<meta name="description" content="One guide for the whole Gulf. Watch the Your Way GCC film.">
 <meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Mono&display=swap" rel="stylesheet">
 <style>
-  html,body{margin:0;background:#FFFFFF;color:#10201C;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-  main{max-width:960px;margin:0 auto;padding:28px 18px 40px}
-  .k{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.18em;color:#FF5B3A;text-transform:uppercase;margin:0}
-  h1{margin:6px 0 4px;font-size:30px;letter-spacing:-.03em}
-  h1 span{color:#FF5B3A;font-weight:500}
-  p.s{margin:0 0 18px;color:#5C6661;font-size:15px}
-  video{width:100%;aspect-ratio:16/9;border-radius:16px;background:#10201C;display:block;box-shadow:0 14px 34px rgba(16,32,28,.18)}
-  .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-  a.b{display:inline-flex;align-items:center;height:46px;padding:0 18px;border-radius:14px;text-decoration:none;font-weight:700;font-size:15px}
-  a.p{background:#C21F3A;color:#fff} a.o{border:1.5px solid #10201C;color:#10201C}
-  footer{margin-top:26px;font-size:12px;color:#8A938F}
+  :root{--ink:#10201C;--coral:#FF5B3A;--gold:#F5B32E;--red:#C21F3A;--mute:#5C6661;--line:#E7EAE8}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#FFFFFF;color:var(--ink);font-family:Outfit,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  main{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 26px) 22px calc(env(safe-area-inset-bottom) + 36px)}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .mark{width:30px;height:39px;display:block}
+  .wm{font-size:26px;letter-spacing:-.03em;line-height:1} .wm b{font-weight:800} .wm span{color:var(--coral);font-weight:400}
+  .kick{font-family:"DM Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.2em;color:var(--mute);text-transform:uppercase;text-align:right;line-height:1.5}
+  h1{margin:30px 0 6px;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:44px;line-height:1.02;letter-spacing:-.01em}
+  h1 em{color:var(--coral)}
+  .sub{margin:0 0 20px;font-size:16px;line-height:1.45;color:var(--mute)}
+  .film{position:relative;border-radius:22px;overflow:hidden;background:var(--ink);box-shadow:0 18px 40px rgba(16,32,28,.16),0 0 0 1px var(--line)}
+  .film video{display:block;width:100%;aspect-ratio:16/9;background:#fff}
+  .film::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--coral),var(--gold));pointer-events:none}
+  .meta{display:flex;justify-content:space-between;margin-top:10px;font-family:"DM Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.12em;color:#8A938F;text-transform:uppercase}
+  .who{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+  .name{margin:0;font-size:20px;font-weight:700;letter-spacing:-.02em}
+  .role{margin:2px 0 14px;font-size:15px;color:var(--mute)}
+  .links{display:flex;flex-direction:column;gap:10px}
+  .link{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:#FFFFFF;transition:transform .15s,background .15s}
+  .link:active{transform:scale(.98);background:#F7F8F7}
+  .ic{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+  .ic.li{background:#0A66C2} .ic.ml{background:var(--red)}
+  .ic svg{width:20px;height:20px;fill:#fff}
+  .lt{display:flex;flex-direction:column;min-width:0}
+  .lt b{font-size:15px;font-weight:700} .lt span{font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .go{margin-left:auto;color:#B8BFBC;font-size:20px}
+  footer{margin-top:28px;display:flex;align-items:center;justify-content:center;gap:12px}
+  footer p{margin:0;font-family:"DM Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.18em;color:#8A938F;text-transform:uppercase}
+  footer img{height:20px;display:block}
 </style>
 </head>
 <body>
 <main>
-  <p class="k">GITEX Global 2026 · Dubai</p>
-  <h1>yourway <span>gcc</span></h1>
-  <p class="s">One guide for the whole Gulf. Watch it in action.</p>
-  <video src="YourWayGCC_Ad.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
-  <div class="row">
-    <a class="b p" href="https://www.linkedin.com/in/mohamed-baqer" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="b o" href="mailto:mohamedbaqerbusiness@gmail.com">mohamedbaqerbusiness@gmail.com</a>
+  <header>
+    <a class="brand" href="./"><svg class="mark" viewBox="12 12 176 228" aria-hidden="true"><defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="250"><path d="M100,232 L163.63,148.48 A80,80 0 1 0 36.37,148.48Z" fill="#fff"/><circle cx="100" cy="100" r="67" fill="#000"/><circle cx="100" cy="100" r="61" fill="#fff"/><circle cx="100" cy="100" r="52" fill="#000"/><line x1="100" y1="100" x2="100" y2="49" stroke="#fff" stroke-width="4.2"/><line x1="100" y1="100" x2="144.2" y2="74.5" stroke="#fff" stroke-width="4.2"/><line x1="100" y1="100" x2="144.2" y2="125.5" stroke="#fff" stroke-width="4.2"/><line x1="100" y1="100" x2="100" y2="151" stroke="#fff" stroke-width="4.2"/><line x1="100" y1="100" x2="55.8" y2="125.5" stroke="#fff" stroke-width="4.2"/><line x1="100" y1="100" x2="55.8" y2="74.5" stroke="#fff" stroke-width="4.2"/><circle cx="100" cy="100" r="8.5" fill="#fff"/><line x1="100" y1="232" x2="59.89" y2="149.76" stroke="#000" stroke-width="2.4" stroke-linecap="round"/><line x1="100" y1="232" x2="100" y2="164" stroke="#000" stroke-width="2.4" stroke-linecap="round"/><line x1="100" y1="232" x2="140.11" y2="149.76" stroke="#000" stroke-width="2.4" stroke-linecap="round"/></mask></defs><rect width="200" height="250" fill="#10201C" mask="url(#m)"/><circle cx="100" cy="100" r="7" fill="#F5B32E"/></svg><p class="wm" style="margin:0"><b>yourway</b> <span>gcc</span></p></a>
+    <p class="kick" style="margin:0">See it<br>in action</p>
+  </header>
+
+  <h1>One guide for <em>the whole Gulf</em></h1>
+  <p class="sub">Find the way inside, get the offer at the door, and keep your points in one wallet across six countries.</p>
+
+  <div class="film">
+    <video src="YourWayGCC_Ad.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
   </div>
-  <footer>Mohammed Baqer · Project Lead · In partnership with CrediMax</footer>
+  <div class="meta"><span>The film · 1 min</span><span>GITEX Global 2026 · Dubai</span></div>
+
+  <section class="who">
+    <p class="name">Mohammed Baqer</p>
+    <p class="role">Project Lead · Your Way GCC</p>
+    <div class="links">
+      <a class="link" href="https://www.linkedin.com/in/mohamed-baqer" target="_blank" rel="noopener">
+        <span class="ic li"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.36h-4v-4.75c0-1.13-.02-2.59-1.58-2.59-1.58 0-1.82 1.23-1.82 2.5v4.84h-4v-11z"/></svg></span>
+        <span class="lt"><b>LinkedIn</b><span>linkedin.com/in/mohamed-baqer</span></span><span class="go">›</span>
+      </a>
+      <a class="link" href="mailto:mohamedbaqerbusiness@gmail.com">
+        <span class="ic ml"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7H19.6L12 12.2zM4 8.6V17h16V8.6l-8 5.4-8-5.4z"/></svg></span>
+        <span class="lt"><b>Email</b><span>mohamedbaqerbusiness@gmail.com</span></span><span class="go">›</span>
+      </a>
+    </div>
+  </section>
+
+  <footer><p>In partnership with</p><img src="credimax.png" alt="CrediMax"></footer>
 </main>
 </body>
 </html>
